@@ -25,7 +25,8 @@ Release builds are published on this repository's **GitHub Releases**
 page: download `Html2Exe-<version>-windows-amd64.zip`, unzip it, and run
 `Html2Exe.exe` (GUI) or `html2exe-cli.exe` (CLI). The AI-agent skill
 package (`html2exe-skill.zip`) is attached to the same release.
-SHA-256 checksums are in `SHA256SUMS.txt` on the release page.
+SHA-256 checksums are in `SHA256SUMS.txt` on the release page. Releases after
+0.1.0 also carry a [proof of where they were built](../CODE_SIGNING_POLICY.md#proof-of-where-a-file-was-built).
 
 Html2Exe is free and open source. If it saved you time, a pay-what-you-want
 contribution is welcome (details to be announced).

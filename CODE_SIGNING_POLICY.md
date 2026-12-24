@@ -1,6 +1,6 @@
 # Code signing policy
 
-**The files are not signed.** Windows may warn at the first start after a
+**The files have no Windows signature.** Windows may warn at the first start after a
 download. No signing service has been applied for yet. We plan to apply to
 SignPath Foundation, which signs open source projects free of charge; this
 page will name the provider only after it has accepted the project.
@@ -14,5 +14,20 @@ changes and the people who approve each signing request by hand. Everyone with
 access uses multi-factor authentication.
 
 Until then, compare a download with `SHA256SUMS.txt` on the release page.
+
+## Proof of where a file was built
+
+Releases after 0.1.0 come with a build attestation from GitHub: a signed public
+record that a file was built by GitHub Actions from this repository, and from
+which commit. It covers the zips and the four exes. It does not change the
+Windows warning, and it does not say that a file is free of bugs.
+
+The records are on the
+[attestations page](https://github.com/u-zu-inc/gogashare-studio/attestations).
+To check a file, use the [GitHub CLI](https://cli.github.com/):
+
+```
+gh attestation verify Html2Exe-<version>-windows-amd64.zip --repo u-zu-inc/gogashare-studio
+```
 
 Privacy: [Studio](studio/PRIVACY.md), [Html2Exe](html2exe/PRIVACY.md).

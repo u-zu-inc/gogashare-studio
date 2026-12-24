@@ -15,7 +15,8 @@ HTML5ゲーム（フォルダ / 単体 `.html` / `.zip`）を、ダブルクリ�
 `Html2Exe.exe`（GUI）または `html2exe-cli.exe`（CLI）を実行してください。
 AIエージェント向け skill パッケージ（`html2exe-skill.zip`）も同じ
 リリースに添付します。SHA-256チェックサムはリリースページの
-`SHA256SUMS.txt` にあります。
+`SHA256SUMS.txt` にあります。0.1.0より後の版には、このリポジトリから
+GitHub上で作られたことの[証明](../CODE_SIGNING_POLICY.md#proof-of-where-a-file-was-built)も付きます。
 
 Html2Exeは無料・オープンソースです。役に立ったら任意課金（pay what
 you want）での応援も歓迎します（詳細は追って案内します）。
