@@ -1,9 +1,9 @@
 # Code signing policy
 
 **The files have no Windows signature.** Windows may warn at the first start after a
-download. No signing service has been applied for yet. We plan to apply to
-SignPath Foundation, which signs open source projects free of charge; this
-page will name the provider only after it has accepted the project.
+download. We applied to SignPath Foundation, which signs open source projects
+free of charge, on 2026-12-25. The project has not been accepted yet, and no
+release is signed until it is.
 
 What will be signed, all built from this repository by GitHub Actions:
 `GogashareStudio.exe`, `gogashare-studio-cli.exe`, `Html2Exe.exe`,
