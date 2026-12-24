@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -54,5 +55,17 @@ func TestConfigIsJSON(t *testing.T) {
 	var m map[string]any
 	if err := json.Unmarshal(b, &m); err != nil || m["title"] != title {
 		t.Fatalf("%v %v", err, m)
+	}
+}
+
+// Without its state the page shows no text at all.
+func TestPageHasState(t *testing.T) {
+	p := pageHTML(1280, 720, "")
+	i, j := strings.Index(p, "window.__H2E__ = {"), strings.Index(p, "const S = window.__H2E__")
+	if i < 0 || j < i {
+		t.Fatal("the state is not in front of the page's script")
+	}
+	if strings.Contains(uiHTML, "\r") {
+		t.Fatal("ui.html has Windows line ends: check .gitattributes")
 	}
 }

@@ -1,0 +1,5 @@
+# The same bytes on every PC. Files here are embedded into the programs, and
+# Git for Windows would otherwise change their line ends on checkout.
+* text=auto eol=lf
+*.png binary
+*.ico binary

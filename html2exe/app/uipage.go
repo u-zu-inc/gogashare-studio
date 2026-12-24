@@ -42,7 +42,7 @@ func pageHTML(defW, defH int, initialPath string) string {
 	}
 	raw, _ := json.Marshal(state)
 	inject := "<script>window.__H2E__ = " + string(raw) + ";</script>"
-	return strings.Replace(uiHTML, "<script>\n\"use strict\";", inject+"\n<script>\n\"use strict\";", 1)
+	return strings.Replace(uiHTML, "<script>", inject+"\n<script>", 1)
 }
 
 func pageStrings() map[string]string {

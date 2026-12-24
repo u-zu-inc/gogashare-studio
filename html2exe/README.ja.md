@@ -91,7 +91,7 @@ AIエージェント向けの skill パッケージ（`html2exe-skill.zip`）も
 
 ## SmartScreen警告について
 
-Html2Exeはまだコード署名されていません（署名の準備中です。
+Html2Exeはまだコード署名されていません（署名はまだ申請していません。
 [CODE_SIGNING_POLICY.md](../CODE_SIGNING_POLICY.md) 参照）。そのため
 ダウンロード経由で入手した場合は初回起動時にSmartScreen警告が
 出ることがあります →「詳細情報」→「実行」。生成したゲームも
