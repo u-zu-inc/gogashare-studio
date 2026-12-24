@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Un sol fitxer per compartir",
  "uiModeFullNote": "Uns 120 MB · funciona arreu",
  "uiModeLiteCard": "LITE: Per a proves i amics",
- "uiModeLiteNote": "Uns 7 MB · necessita WebView2",
+ "uiModeLiteNote": "Uns 6 MB · necessita WebView2",
  "uiModeSteamCard": "STEAM: Ven a Steam",
  "uiModeSteamNote": "Surt com a carpeta · a punt per a un depot de SteamPipe",
  "uiNoWebView2": "No s'ha trobat WebView2.\nActualitza Microsoft Edge o instal·la Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nEncara pots crear jocs amb html2exe-cli.exe a la mateixa carpeta.",

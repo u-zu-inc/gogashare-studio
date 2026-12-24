@@ -109,7 +109,7 @@
  "uiModeFullCard": "FULL — один файл для передачи",
  "uiModeFullNote": "Около 120 МБ · работает везде",
  "uiModeLiteCard": "LITE — для тестов и друзей",
- "uiModeLiteNote": "Около 7 МБ · нужен WebView2",
+ "uiModeLiteNote": "Около 6 МБ · нужен WebView2",
  "uiModeSteamCard": "STEAM — продавать в Steam",
  "uiModeSteamNote": "Вывод папкой · готово для депо SteamPipe",
  "uiNoWebView2": "Среда выполнения WebView2 не найдена, поэтому окно Html2Exe не может открыться.\nОбновите Microsoft Edge или установите Evergreen WebView2 Runtime:\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nВы всё равно можете собирать игры версией для командной строки (html2exe-cli.exe) в той же папке.",

@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Ulashish uchun bitta fayl",
  "uiModeFullNote": "Taxminan 120 MB · hamma joyda ishlaydi",
  "uiModeLiteCard": "LITE: Sinov va do'stlar uchun",
- "uiModeLiteNote": "Taxminan 7 MB · WebView2 kerak",
+ "uiModeLiteNote": "Taxminan 6 MB · WebView2 kerak",
  "uiModeSteamCard": "STEAM: Steam'da sotish",
  "uiModeSteamNote": "Natija jild bo'ladi · SteamPipe depot uchun tayyor",
  "uiNoWebView2": "WebView2 topilmadi.\nMicrosoft Edge'ni yangilang yoki Evergreen WebView2 Runtime'ni o'rnating.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nShu jilddagi html2exe-cli.exe bilan baribir o'yin yaratishingiz mumkin.",

@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Üks fail jagamiseks",
  "uiModeFullNote": "Umbes 120 MB · töötab kõikjal",
  "uiModeLiteCard": "LITE: Testimiseks ja sõpradele",
- "uiModeLiteNote": "Umbes 7 MB · vajab WebView2",
+ "uiModeLiteNote": "Umbes 6 MB · vajab WebView2",
  "uiModeSteamCard": "STEAM: Müü Steamis",
  "uiModeSteamNote": "Tulemuseks kaust · valmis SteamPipe'i depot'ks",
  "uiNoWebView2": "WebView2 ei leitud.\nUuenda Microsoft Edge'i või paigalda Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nMänge saab endiselt luua samas kaustas oleva programmiga html2exe-cli.exe.",

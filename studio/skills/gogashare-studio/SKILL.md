@@ -39,7 +39,7 @@ Options of `build`: `-name`, `-entry`, `-width`, `-height`,
 |---|---|---|
 | `full` (default here) | one file to hand over | about 120 MB |
 | `steam` | folder for a SteamPipe depot, also for Steam Deck | about 270 MB |
-| `lite` | quick playtest; needs WebView2, not for Steam or Steam Deck | about 7 MB |
+| `lite` | quick playtest; needs WebView2, not for Steam or Steam Deck | about 6 MB |
 
 `html2exe-cli` used directly defaults to `lite`. Pass `-mode` to be sure.
 

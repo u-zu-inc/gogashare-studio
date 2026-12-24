@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Адзін файл, каб падзяліцца",
  "uiModeFullNote": "Каля 120 МБ · працуе ўсюды",
  "uiModeLiteCard": "LITE: Для тэстаў і сяброў",
- "uiModeLiteNote": "Каля 7 МБ · патрэбны WebView2",
+ "uiModeLiteNote": "Каля 6 МБ · патрэбны WebView2",
  "uiModeSteamCard": "STEAM: Продаж у Steam",
  "uiModeSteamNote": "Вынік у выглядзе папкі · гатовая для дэпо SteamPipe",
  "uiNoWebView2": "WebView2 не знойдзены.\nАбнавіце Microsoft Edge або ўсталюйце Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nГульні ўсё роўна можна ствараць з дапамогай html2exe-cli.exe у той жа папцы.",

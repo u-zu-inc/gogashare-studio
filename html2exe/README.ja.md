@@ -58,8 +58,8 @@ you want）での応援も歓迎します（詳細は追って案内します）
 - GUI: 右上の言語セレクタで変更できます。
   `%LOCALAPPDATA%\Html2Exe\language.txt` に保存され、画面はその場で切り替わります（再起動は不要です）。
 - CLI: `-lang <コード>`（どこに書いても可）または環境変数
-  `HTML2EXE_LANG`。コードは
-  コードの一覧（70個）は `html2exe-cli languages` で出ます。
+  `HTML2EXE_LANG`。コードは70個で、
+  `html2exe-cli languages` で一覧が出ます
   （`en-US`、`zh-TW`、`pt-BR` のような地域付き表記も可）。
 - 生成したゲームの案内文（WebView2未検出など）は、作ったPCではなく
   遊ぶPCの表示言語で出ます。

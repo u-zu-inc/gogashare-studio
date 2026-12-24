@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: साझा गर्न एउटै फाइल",
  "uiModeFullNote": "करिब 120 MB · जहाँ पनि चल्छ",
  "uiModeLiteCard": "LITE: परीक्षण र साथीहरूका लागि",
- "uiModeLiteNote": "करिब 7 MB · WebView2 चाहिन्छ",
+ "uiModeLiteNote": "करिब 6 MB · WebView2 चाहिन्छ",
  "uiModeSteamCard": "STEAM: Steam मा बेच्नुहोस्",
  "uiModeSteamNote": "फोल्डरका रूपमा आउँछ · SteamPipe depot का लागि तयार",
  "uiNoWebView2": "WebView2 भेटिएन।\nMicrosoft Edge अपडेट गर्नुहोस् वा Evergreen WebView2 Runtime इन्स्टल गर्नुहोस्।\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nउही फोल्डरको html2exe-cli.exe ले अझै पनि गेम बनाउन सकिन्छ।",

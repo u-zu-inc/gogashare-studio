@@ -327,7 +327,13 @@ function stablePort() {
   for (const ch of safeTitle) h = ((h * 31) + ch.codePointAt(0)) >>> 0;
   return 21000 + (h % 18000);
 }
-if (!app.requestSingleInstanceLock()) app.quit();
+// Started twice: show the window that is already open. A second copy would
+// need another port and would look as if the save were gone.
+if (!app.requestSingleInstanceLock()) app.exit(0);
+app.on('second-instance', () => {
+  const w = BrowserWindow.getAllWindows()[0];
+  if (w) { if (w.isMinimized()) w.restore(); w.focus(); }
+});
 
 const MIME = { '.html':'text/html; charset=utf-8','.htm':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.mp3':'audio/mpeg','.ogg':'audio/ogg','.wav':'audio/wav','.mp4':'video/mp4','.webm':'video/webm','.wasm':'application/wasm','.data':'application/octet-stream','.mem':'application/octet-stream','.bin':'application/octet-stream','.ttf':'font/ttf','.otf':'font/otf','.woff':'font/woff','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.xml':'text/xml','.csv':'text/csv' };
 const root = path.join(__dirname, 'game');
@@ -375,12 +381,13 @@ setInterval(apply, 2000);
       } catch (e) { res.writeHead(500); res.end(String(e)); }
     });
     // Stable port first (keeps the localStorage origin identical
-    // across launches); only if it is taken (another copy running)
-    // fall back to nearby ports.
+    // across launches). It can be busy for a moment when the game is
+    // reopened right after closing: wait up to 5 seconds, and only
+    // then fall back to nearby ports.
     const first = stablePort();
-    let attempt = 0;
+    let attempt = 0, waits = 0;
     const tryListen = () => {
-      server.once('error', () => { if (++attempt < 20) tryListen(); else server.listen(0, '127.0.0.1', () => resolve(server.address().port)); });
+      server.once('error', () => { if (attempt === 0 && ++waits <= 25) setTimeout(tryListen, 200); else if (++attempt < 20) tryListen(); else server.listen(0, '127.0.0.1', () => resolve(server.address().port)); });
       server.listen(first + attempt, '127.0.0.1', () => resolve(server.address().port));
     };
     tryListen();

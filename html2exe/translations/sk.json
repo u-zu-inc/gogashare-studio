@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Jeden súbor na zdieľanie",
  "uiModeFullNote": "Asi 120 MB · beží všade",
  "uiModeLiteCard": "LITE: Na testovanie a pre priateľov",
- "uiModeLiteNote": "Asi 7 MB · vyžaduje WebView2",
+ "uiModeLiteNote": "Asi 6 MB · vyžaduje WebView2",
  "uiModeSteamCard": "STEAM: Predaj na Steame",
  "uiModeSteamNote": "Výstup ako priečinok · pripravený pre depot SteamPipe",
  "uiNoWebView2": "WebView2 sa nenašiel.\nAktualizujte Microsoft Edge alebo nainštalujte Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nHry môžete aj tak vytvárať pomocou html2exe-cli.exe v rovnakom priečinku.",

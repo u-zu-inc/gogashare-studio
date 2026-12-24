@@ -18,7 +18,7 @@ HTMLゲームを、Steam用フォルダやWindowsのexeに変えられる作業�
 |---|---|---|
 | Steam | Steamで売る。フォルダのままデポに載せます | 約270MB |
 | Full（既定） | 1つのファイルで渡す。どのWindowsでも動きます | 約120MB |
-| Lite | 試遊用。WebView2が必要で、Steam Deckでは動きません | 約7MB |
+| Lite | 試遊用。WebView2が必要で、Steam Deckでは動きません | 約6MB |
 
 できたexeは、同じフォルダの `dist-exe` に入ります。作ったゲームは作者の
 ものです。商用販売は自由で、ロイヤリティもクレジットも不要です。

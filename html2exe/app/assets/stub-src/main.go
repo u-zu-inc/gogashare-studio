@@ -14,8 +14,11 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
+	"sync"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
@@ -46,13 +49,20 @@ func main() {
 	marker := filepath.Join(base, ".ready")
 	targetExe := filepath.Join(base, "game.exe")
 
+	// The first start unpacks for a while. If the player double-clicks again
+	// meanwhile, the second copy waits here instead of writing the same files.
+	unlock := lock("Html2ExeUnpack_" + version)
 	if _, err := os.Stat(marker); os.IsNotExist(err) {
-		if err := extract(self, base); err != nil {
+		err := withProgress(strings.TrimSuffix(title, "_full"), func(step func(done, total int64)) error {
+			return extract(self, base, step)
+		})
+		if err != nil {
 			messageBox(title, playerT("stubExtractFail", err.Error()))
 			return
 		}
 		_ = os.WriteFile(marker, []byte("ok"), 0o644)
 	}
+	unlock()
 	if _, err := os.Stat(targetExe); err != nil {
 		messageBox(title, playerT("stubMissing"))
 		return
@@ -67,43 +77,136 @@ func main() {
 	_ = cmd.Wait()
 }
 
-func extract(self, dest string) error {
+// lock takes a system-wide named mutex and returns its release function.
+// Windows also releases it when the process ends for any reason.
+func lock(name string) func() {
+	runtime.LockOSThread() // a mutex belongs to a thread
+	k := syscall.NewLazyDLL("kernel32.dll")
+	n, _ := syscall.UTF16PtrFromString(name)
+	h, _, _ := k.NewProc("CreateMutexW").Call(0, 0, uintptr(unsafe.Pointer(n)))
+	k.NewProc("WaitForSingleObject").Call(h, 0xFFFFFFFF)
+	return func() {
+		k.NewProc("ReleaseMutex").Call(h)
+		syscall.CloseHandle(syscall.Handle(h))
+		runtime.UnlockOSThread()
+	}
+}
+
+// withProgress runs work while a small window shows the game's name and a bar.
+// The window has no words, so it needs no translation.
+func withProgress(title string, work func(step func(done, total int64)) error) error {
+	user32 := syscall.NewLazyDLL("user32.dll")
+	syscall.NewLazyDLL("comctl32.dll").NewProc("InitCommonControls").Call()
+	u16 := func(s string) uintptr { p, _ := syscall.UTF16PtrFromString(s); return uintptr(unsafe.Pointer(p)) }
+	user32.NewProc("SetProcessDPIAware").Call()
+	sw, _, _ := user32.NewProc("GetSystemMetrics").Call(0)
+	sh, _, _ := user32.NewProc("GetSystemMetrics").Call(1)
+	w, h := sw/4, sw/40
+	// the bar itself is the window: caption, no close button, no taskbar tricks
+	const style = 0x10C00000 // WS_VISIBLE | WS_CAPTION
+	bar, _, _ := user32.NewProc("CreateWindowExW").Call(0, u16("msctls_progress32"), u16(title), style,
+		(sw-w)/2, (sh-h)/2, w, h+sh/36, 0, 0, 0, 0)
+	post := user32.NewProc("PostMessageW")
+	result := make(chan error, 1)
+	go func() {
+		last := int64(-1)
+		result <- work(func(done, total int64) {
+			if pct := done * 100 / max(total, 1); pct != last {
+				last = pct
+				post.Call(bar, 0x0402, uintptr(pct), 0) // PBM_SETPOS
+			}
+		})
+	}()
+	var m [64]byte
+	for {
+		for {
+			r, _, _ := user32.NewProc("PeekMessageW").Call(uintptr(unsafe.Pointer(&m[0])), 0, 0, 0, 1)
+			if r == 0 {
+				break
+			}
+			user32.NewProc("DispatchMessageW").Call(uintptr(unsafe.Pointer(&m[0])))
+		}
+		select {
+		case err := <-result:
+			user32.NewProc("DestroyWindow").Call(bar)
+			return err
+		case <-time.After(20 * time.Millisecond):
+		}
+	}
+}
+
+func extract(self, dest string, step func(done, total int64)) error {
 	r, err := zip.OpenReader(self) // 末尾 zip を持つ SFX 形式をそのまま読める
 	if err != nil {
 		return err
 	}
 	defer r.Close()
-	if err := os.MkdirAll(dest, 0o755); err != nil {
-		return err
+	var total int64
+	for _, f := range r.File {
+		total += int64(f.UncompressedSize64)
+	}
+	var mu sync.Mutex
+	var done int64
+	var firstErr error
+	files := make(chan *zip.File)
+	var wg sync.WaitGroup
+	for i := 0; i < 4; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for f := range files {
+				err := extractFile(f, dest, func(n int) {
+					mu.Lock()
+					done += int64(n)
+					step(done, total)
+					mu.Unlock()
+				})
+				if err != nil {
+					mu.Lock()
+					if firstErr == nil {
+						firstErr = err
+					}
+					mu.Unlock()
+				}
+			}
+		}()
 	}
 	for _, f := range r.File {
-		name := filepath.Clean(f.Name)
-		if strings.HasPrefix(name, "..") || filepath.IsAbs(name) {
-			continue
-		} // zip slip 対策
-		path := filepath.Join(dest, name)
-		if f.FileInfo().IsDir() {
-			_ = os.MkdirAll(path, 0o755)
-			continue
-		}
-		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-			return err
-		}
-		rc, err := f.Open()
-		if err != nil {
-			return err
-		}
-		out, err := os.Create(path)
-		if err != nil {
-			rc.Close()
-			return err
-		}
-		_, err = io.Copy(out, rc)
-		out.Close()
-		rc.Close()
-		if err != nil {
-			return err
-		}
+		files <- f
 	}
-	return nil
+	close(files)
+	wg.Wait()
+	return firstErr
+}
+
+type counter func(int)
+
+func (c counter) Write(p []byte) (int, error) { c(len(p)); return len(p), nil }
+
+func extractFile(f *zip.File, dest string, wrote func(int)) error {
+	name := filepath.Clean(f.Name)
+	if strings.HasPrefix(name, "..") || filepath.IsAbs(name) {
+		return nil // zip slip 対策
+	}
+	path := filepath.Join(dest, name)
+	if f.FileInfo().IsDir() {
+		return os.MkdirAll(path, 0o755)
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	rc, err := f.Open()
+	if err != nil {
+		return err
+	}
+	defer rc.Close()
+	out, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	_, err = io.CopyBuffer(struct{ io.Writer }{io.MultiWriter(out, counter(wrote))}, rc, make([]byte, 1<<20))
+	if e := out.Close(); err == nil {
+		err = e
+	}
+	return err
 }

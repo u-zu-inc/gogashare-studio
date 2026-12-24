@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: ਸਾਂਝੀ ਕਰਨ ਲਈ ਇੱਕ ਫਾਈਲ",
  "uiModeFullNote": "ਲਗਭਗ 120 MB · ਹਰ ਥਾਂ ਚੱਲਦੀ ਹੈ",
  "uiModeLiteCard": "LITE: ਪਰਖ ਅਤੇ ਦੋਸਤਾਂ ਲਈ",
- "uiModeLiteNote": "ਲਗਭਗ 7 MB · WebView2 ਚਾਹੀਦਾ ਹੈ",
+ "uiModeLiteNote": "ਲਗਭਗ 6 MB · WebView2 ਚਾਹੀਦਾ ਹੈ",
  "uiModeSteamCard": "STEAM: Steam 'ਤੇ ਵੇਚੋ",
  "uiModeSteamNote": "ਫੋਲਡਰ ਵਜੋਂ ਮਿਲਦਾ ਹੈ · SteamPipe depot ਲਈ ਤਿਆਰ",
  "uiNoWebView2": "WebView2 ਨਹੀਂ ਮਿਲਿਆ।\nMicrosoft Edge ਅੱਪਡੇਟ ਕਰੋ ਜਾਂ Evergreen WebView2 Runtime ਇੰਸਟਾਲ ਕਰੋ।\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nਉਸੇ ਫੋਲਡਰ ਵਿਚਲੀ html2exe-cli.exe ਨਾਲ ਤੁਸੀਂ ਹਾਲੇ ਵੀ ਗੇਮਾਂ ਬਣਾ ਸਕਦੇ ਹੋ।",

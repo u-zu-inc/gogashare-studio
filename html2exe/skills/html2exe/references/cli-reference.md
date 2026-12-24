@@ -6,6 +6,7 @@
 html2exe-cli [-lang <code>] build <input> [options]
 html2exe-cli [-lang <code>] analyze <input> [-json]
 html2exe-cli icons [-json]
+html2exe-cli languages [-json]
 html2exe-cli version [-json]
 html2exe-cli help
 ```
@@ -110,7 +111,10 @@ English rather than failing.
 - **Full:** an Electron app zipped and appended to a self-extracting
   stub. First launch extracts to
   `%LOCALAPPDATA%\Html2ExeFull\<title>\<version-hash>` and runs from
-  there; later launches start immediately.
+  there; later launches start immediately. A small window with
+  a progress bar shows meanwhile.
+- **All modes:** starting a game that is already open shows its window instead
+  of a second copy, so the save cannot split.
 
 ## Troubleshooting
 

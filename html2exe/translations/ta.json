@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: பகிர ஒரே கோப்பு",
  "uiModeFullNote": "சுமார் 120 MB · எங்கும் இயங்கும்",
  "uiModeLiteCard": "LITE: சோதனைக்கும் நண்பர்களுக்கும்",
- "uiModeLiteNote": "சுமார் 7 MB · WebView2 தேவை",
+ "uiModeLiteNote": "சுமார் 6 MB · WebView2 தேவை",
  "uiModeSteamCard": "STEAM: Steam-இல் விற்க",
  "uiModeSteamNote": "கோப்புறையாக வரும் · SteamPipe depot-க்குத் தயார்",
  "uiNoWebView2": "WebView2 கிடைக்கவில்லை.\nMicrosoft Edge-ஐப் புதுப்பிக்கவும் அல்லது Evergreen WebView2 Runtime-ஐ நிறுவவும்.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nஅதே கோப்புறையிலுள்ள html2exe-cli.exe மூலம் இன்னும் விளையாட்டுகளை உருவாக்கலாம்.",

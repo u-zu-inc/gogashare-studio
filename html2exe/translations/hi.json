@@ -109,7 +109,7 @@
  "uiModeFullCard": "FULL — साझा करने के लिए एक फ़ाइल",
  "uiModeFullNote": "लगभग 120 MB · हर जगह चलता है",
  "uiModeLiteCard": "LITE — परीक्षण और दोस्तों के लिए",
- "uiModeLiteNote": "लगभग 7 MB · WebView2 चाहिए",
+ "uiModeLiteNote": "लगभग 6 MB · WebView2 चाहिए",
  "uiModeSteamCard": "STEAM — Steam पर बेचें",
  "uiModeSteamNote": "फ़ोल्डर आउटपुट · SteamPipe डिपो के लिए तैयार",
  "uiNoWebView2": "WebView2 रनटाइम नहीं मिला, इसलिए Html2Exe विंडो नहीं खुल सकती।\nकृपया Microsoft Edge अपडेट करें, या Evergreen WebView2 Runtime इंस्टॉल करें:\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nआप उसी फ़ोल्डर में कमांड-लाइन संस्करण (html2exe-cli.exe) से गेम बना सकते हैं।",

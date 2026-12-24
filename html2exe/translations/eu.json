@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Partekatzeko fitxategi bakarra",
  "uiModeFullNote": "120 MB inguru · edonon dabil",
  "uiModeLiteCard": "LITE: Probetarako eta lagunentzat",
- "uiModeLiteNote": "7 MB inguru · WebView2 behar du",
+ "uiModeLiteNote": "6 MB inguru · WebView2 behar du",
  "uiModeSteamCard": "STEAM: Saldu Steam-en",
  "uiModeSteamNote": "Karpeta gisa sortzen da · SteamPipe depot-erako prest",
  "uiNoWebView2": "Ez da WebView2 aurkitu.\nEguneratu Microsoft Edge edo instalatu Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nKarpeta bereko html2exe-cli.exe programarekin jokoak sor ditzakezu oraindik.",

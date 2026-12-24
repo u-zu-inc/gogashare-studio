@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Un só ficheiro para compartir",
  "uiModeFullNote": "Uns 120 MB · funciona en calquera sitio",
  "uiModeLiteCard": "LITE: Para probas e amizades",
- "uiModeLiteNote": "Uns 7 MB · precisa WebView2",
+ "uiModeLiteNote": "Uns 6 MB · precisa WebView2",
  "uiModeSteamCard": "STEAM: Vender en Steam",
  "uiModeSteamNote": "Sae como cartafol · listo para un depot de SteamPipe",
  "uiNoWebView2": "Non se atopou WebView2.\nActualiza Microsoft Edge ou instala Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nAínda podes crear xogos con html2exe-cli.exe no mesmo cartafol.",

@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Մեկ ֆայլ՝ կիսվելու համար",
  "uiModeFullNote": "Մոտ 120 MB · աշխատում է ամենուր",
  "uiModeLiteCard": "LITE: Փորձարկման և ընկերների համար",
- "uiModeLiteNote": "Մոտ 7 MB · պահանջում է WebView2",
+ "uiModeLiteNote": "Մոտ 6 MB · պահանջում է WebView2",
  "uiModeSteamCard": "STEAM: Վաճառել Steam-ում",
  "uiModeSteamNote": "Արդյունքը պանակ է · պատրաստ SteamPipe depot-ի համար",
  "uiNoWebView2": "WebView2-ը չի գտնվել։\nԹարմացրեք Microsoft Edge-ը կամ տեղադրեք Evergreen WebView2 Runtime-ը։\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nԴուք դեռ կարող եք խաղեր ստեղծել նույն պանակի html2exe-cli.exe-ով։",

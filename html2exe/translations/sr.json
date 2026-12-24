@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Једна датотека за дељење",
  "uiModeFullNote": "Око 120 MB · ради свуда",
  "uiModeLiteCard": "LITE: За тестирање и пријатеље",
- "uiModeLiteNote": "Око 7 MB · потребан WebView2",
+ "uiModeLiteNote": "Око 6 MB · потребан WebView2",
  "uiModeSteamCard": "STEAM: Продаја на Steam-у",
  "uiModeSteamNote": "Резултат је фасцикла · спремна за SteamPipe depot",
  "uiNoWebView2": "WebView2 није пронађен.\nАжурирајте Microsoft Edge или инсталирајте Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nИ даље можете правити игре помоћу html2exe-cli.exe у истој фасцикли.",

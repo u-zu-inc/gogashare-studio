@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Faili moja ya kushiriki",
  "uiModeFullNote": "Takriban MB 120 · hufanya kazi popote",
  "uiModeLiteCard": "LITE: Kwa majaribio na marafiki",
- "uiModeLiteNote": "Takriban MB 7 · inahitaji WebView2",
+ "uiModeLiteNote": "Takriban MB 6 · inahitaji WebView2",
  "uiModeSteamCard": "STEAM: Uza kwenye Steam",
  "uiModeSteamNote": "Hutoka kama folda · tayari kwa depot ya SteamPipe",
  "uiNoWebView2": "WebView2 haikupatikana.\nSasisha Microsoft Edge au usakinishe Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nBado unaweza kutengeneza michezo kwa html2exe-cli.exe kwenye folda hiyo hiyo.",

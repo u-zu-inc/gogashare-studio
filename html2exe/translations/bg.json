@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Един файл за споделяне",
  "uiModeFullNote": "Около 120 MB · работи навсякъде",
  "uiModeLiteCard": "LITE: За тестове и приятели",
- "uiModeLiteNote": "Около 7 MB · изисква WebView2",
+ "uiModeLiteNote": "Около 6 MB · изисква WebView2",
  "uiModeSteamCard": "STEAM: Продажба в Steam",
  "uiModeSteamNote": "Резултат като папка · готова за SteamPipe depot",
  "uiNoWebView2": "WebView2 не е намерен.\nАктуализирайте Microsoft Edge или инсталирайте Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nВсе още можете да създавате игри с html2exe-cli.exe в същата папка.",

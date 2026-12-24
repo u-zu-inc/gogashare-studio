@@ -18,7 +18,7 @@ and get feedback, into one window. Free and open source (MIT).
 |---|---|---|
 | Steam | Selling on Steam. A folder, ready for a depot | about 270 MB |
 | Full (default) | Handing over one file that runs on any Windows PC | about 120 MB |
-| Lite | Playtests. Needs WebView2, does not run on Steam Deck | about 7 MB |
+| Lite | Playtests. Needs WebView2, does not run on Steam Deck | about 6 MB |
 
 Finished games are in `dist-exe` in the same folder. The games are
 yours: sell them freely, no royalty, no credit needed.

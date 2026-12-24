@@ -109,7 +109,7 @@
  "uiModeFullCard": "FULL — paylaşmak için tek dosya",
  "uiModeFullNote": "Yaklaşık 120 MB · her yerde çalışır",
  "uiModeLiteCard": "LITE — testler ve arkadaşlar için",
- "uiModeLiteNote": "Yaklaşık 7 MB · WebView2 gerekir",
+ "uiModeLiteNote": "Yaklaşık 6 MB · WebView2 gerekir",
  "uiModeSteamCard": "STEAM — Steam'de sat",
  "uiModeSteamNote": "Klasör çıktısı · SteamPipe deposu için hazır",
  "uiNoWebView2": "WebView2 çalışma zamanı bulunamadı, bu yüzden Html2Exe penceresi açılamıyor.\nMicrosoft Edge'i güncelleyin veya Evergreen WebView2 Runtime'ı yükleyin:\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nAynı klasördeki komut satırı sürümüyle (html2exe-cli.exe) yine de oyun oluşturabilirsiniz.",

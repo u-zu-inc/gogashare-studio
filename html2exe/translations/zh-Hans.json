@@ -109,7 +109,7 @@
  "uiModeFullCard": "FULL — 单文件分享",
  "uiModeFullNote": "约 120 MB · 随处可运行",
  "uiModeLiteCard": "LITE — 试玩和分享给朋友",
- "uiModeLiteNote": "约 7 MB · 需要 WebView2",
+ "uiModeLiteNote": "约 6 MB · 需要 WebView2",
  "uiModeSteamCard": "STEAM — 在 Steam 上销售",
  "uiModeSteamNote": "文件夹输出 · 可直接作为 SteamPipe depot",
  "uiNoWebView2": "找不到 WebView2 运行时，Html2Exe 窗口无法打开。\n请更新 Microsoft Edge，或安装 Evergreen WebView2 Runtime：\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\n你仍可以使用同一文件夹中的命令行版本（html2exe-cli.exe）构建游戏。",

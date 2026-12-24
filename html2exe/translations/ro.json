@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Un singur fișier de trimis",
  "uiModeFullNote": "Aproximativ 120 MB · rulează oriunde",
  "uiModeLiteCard": "LITE: Pentru teste și prieteni",
- "uiModeLiteNote": "Aproximativ 7 MB · necesită WebView2",
+ "uiModeLiteNote": "Aproximativ 6 MB · necesită WebView2",
  "uiModeSteamCard": "STEAM: Vinde pe Steam",
  "uiModeSteamNote": "Rezultat ca folder · gata pentru un depot SteamPipe",
  "uiNoWebView2": "WebView2 nu a fost găsit.\nActualizează Microsoft Edge sau instalează Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nPoți crea în continuare jocuri cu html2exe-cli.exe din același folder.",

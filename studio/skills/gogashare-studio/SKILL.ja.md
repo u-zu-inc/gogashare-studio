@@ -37,7 +37,7 @@ gogashare-studio-cli icons -json
 |---|---|---|
 | `full`（ここでの既定） | 1ファイルで渡す | 約120MB |
 | `steam` | SteamPipeのデポに載せるフォルダ。Steam Deckにも | 約270MB |
-| `lite` | 試遊用。WebView2が必要。SteamとSteam Deckには使わない | 約7MB |
+| `lite` | 試遊用。WebView2が必要。SteamとSteam Deckには使わない | 約6MB |
 
 `html2exe-cli` を直接使うと既定は `lite` です。`-mode` を必ず書くと安全です。
 

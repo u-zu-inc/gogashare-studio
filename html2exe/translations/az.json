@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Paylaşmaq üçün tək fayl",
  "uiModeFullNote": "Təxminən 120 MB · hər yerdə işləyir",
  "uiModeLiteCard": "LITE: Sınaq və dostlar üçün",
- "uiModeLiteNote": "Təxminən 7 MB · WebView2 lazımdır",
+ "uiModeLiteNote": "Təxminən 6 MB · WebView2 lazımdır",
  "uiModeSteamCard": "STEAM: Steam-də sat",
  "uiModeSteamNote": "Nəticə qovluqdur · SteamPipe depot üçün hazırdır",
  "uiNoWebView2": "WebView2 tapılmadı.\nMicrosoft Edge-i yeniləyin və ya Evergreen WebView2 Runtime quraşdırın.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nEyni qovluqdakı html2exe-cli.exe ilə yenə də oyun yarada bilərsiniz.",

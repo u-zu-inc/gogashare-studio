@@ -17,6 +17,7 @@ import (
 	"path/filepath"
 	"strings"
 	"syscall"
+	"time"
 	"unsafe"
 
 	"github.com/jchv/go-webview2"
@@ -179,6 +180,9 @@ func main() {
 		return
 	}
 
+	if showRunningCopy(cfg.Title) {
+		return
+	}
 	handler := serveGame(gameFS, wrapperHTML(cfg))
 	// Stable port: localStorage/IndexedDB are keyed by origin
 	// (http://127.0.0.1:<port>), so a random port each launch would
@@ -237,6 +241,32 @@ func setWindowIcon(hwnd uintptr) {
 	setClass.Call(hwnd, uintptr(gclpHIconSm), hIcon)
 }
 
+// showRunningCopy brings the window of an already running copy to the front.
+// Two copies cannot share one save.
+func showRunningCopy(title string) bool {
+	name, err := syscall.UTF16PtrFromString("Html2ExeGame_" + strings.ReplaceAll(title, "\\", "_"))
+	if err != nil {
+		return false
+	}
+	// the handle stays open until the game ends
+	_, _, e := syscall.NewLazyDLL("kernel32.dll").NewProc("CreateMutexW").Call(0, 0, uintptr(unsafe.Pointer(name)))
+	if e != syscall.ERROR_ALREADY_EXISTS {
+		return false
+	}
+	user32 := syscall.NewLazyDLL("user32.dll")
+	class, _ := syscall.UTF16PtrFromString("webview") // go-webview2's window class
+	t, _ := syscall.UTF16PtrFromString(title)
+	hwnd, _, _ := user32.NewProc("FindWindowW").Call(uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(t)))
+	if hwnd == 0 {
+		return false // it is just closing
+	}
+	if min, _, _ := user32.NewProc("IsIconic").Call(hwnd); min != 0 {
+		user32.NewProc("ShowWindow").Call(hwnd, 9)
+	}
+	user32.NewProc("SetForegroundWindow").Call(hwnd)
+	return true
+}
+
 // listenStable binds the title-derived port (same on every launch,
 // so the localStorage origin - and therefore save data - persists),
 // trying nearby ports if it is already in use.
@@ -247,7 +277,17 @@ func listenStable(title string) (net.Listener, error) {
 	}
 	first := 21000 + int(h%18000)
 	var err error
-	for i := 0; i < 20; i++ {
+	// The port can be busy for a moment when the game is reopened right after
+	// closing. Wait up to 5 seconds for it before using another one, because
+	// another port would look as if the save were gone.
+	for i := 0; i < 25; i++ {
+		ln, e := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", first))
+		if e == nil {
+			return ln, nil
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	for i := 1; i < 20; i++ {
 		var ln net.Listener
 		ln, err = net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", first+i))
 		if err == nil {

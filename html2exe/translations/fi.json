@@ -94,7 +94,7 @@
  "uiModeFullCard": "FULL: Yksi jaettava tiedosto",
  "uiModeFullNote": "Noin 120 Mt · toimii kaikkialla",
  "uiModeLiteCard": "LITE: Pelitestaukseen ja kavereille",
- "uiModeLiteNote": "Noin 7 Mt · vaatii WebView2:n",
+ "uiModeLiteNote": "Noin 6 Mt · vaatii WebView2:n",
  "uiModeSteamCard": "STEAM: Myy Steamissa",
  "uiModeSteamNote": "Tuloksena kansio · valmis SteamPipe-depotiksi",
  "uiNoWebView2": "WebView2-ympäristöä ei löytynyt.\nPäivitä Microsoft Edge tai asenna Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nVoit silti luoda pelejä samassa kansiossa olevalla html2exe-cli.exe-ohjelmalla.",
