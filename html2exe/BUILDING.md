@@ -1,6 +1,6 @@
 # Building Html2Exe
 
-Requires Go 1.22+ and Python 3. All builds are Windows x64
+Requires Go 1.26+ and Python 3. All builds are Windows x64
 cross-builds (`CGO_ENABLED=0`) and work from Linux, macOS, and
 Windows.
 

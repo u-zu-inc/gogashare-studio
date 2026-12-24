@@ -19,6 +19,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -582,30 +583,64 @@ func runCmd(dir string, env []string, name string, args ...string) error {
 	return cmd.Wait()
 }
 
-func ensureGo() (string, error) {
-	if p, err := exec.LookPath("go"); err == nil {
-		return p, nil
+// The tools are pinned: every PC builds with the same versions, whatever else
+// is installed. The version is part of the folder name, so an update of
+// Html2Exe fetches the new ones by itself.
+const (
+	goVersion   = "1.27.5"
+	goSHA       = "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847"
+	nodeVersion = "24.24.0"
+	nodeSHA     = "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
+)
+
+// fetchTool downloads and unpacks one tool into _runtime/<dir>. inner is the
+// top folder inside the zip.
+func fetchTool(url, sha, inner, dir string) error {
+	rt := runtimeDir()
+	os.MkdirAll(rt, 0o755)
+	zipPath, tmp := filepath.Join(rt, dir+".zip"), filepath.Join(rt, dir+".tmp")
+	if err := download(url, sha, zipPath); err != nil {
+		return err
 	}
-	local := filepath.Join(runtimeDir(), "go", "bin", "go.exe")
+	defer os.Remove(zipPath)
+	defer os.RemoveAll(tmp)
+	os.RemoveAll(tmp)
+	if err := unzip(zipPath, tmp); err != nil {
+		return err
+	}
+	dest := filepath.Join(rt, dir)
+	if err := os.RemoveAll(dest); err != nil {
+		return err
+	}
+	return os.Rename(filepath.Join(tmp, inner), dest)
+}
+
+func ensureGo() (string, error) {
+	dir := "go" + goVersion
+	local := filepath.Join(runtimeDir(), dir, "bin", "go.exe")
 	if _, err := os.Stat(local); err == nil {
 		return local, nil
 	}
 	logLine(i18n.T("setupGo"))
+	return local, fetchTool("https://go.dev/dl/go"+goVersion+".windows-amd64.zip", goSHA, "go", dir)
+}
+
+// goEnv keeps the build away from Go settings and caches of this PC.
+func goEnv() []string {
 	rt := runtimeDir()
-	os.MkdirAll(rt, 0o755)
-	zipPath := filepath.Join(rt, "go.zip")
-	if err := download("https://go.dev/dl/go1.22.12.windows-amd64.zip", "2ceda04074eac51f4b0b85a9fcca38bcd49daee24bed9ea1f29958a8e22673a6", zipPath); err != nil {
-		return "", err
+	return []string{
+		"GOPATH=" + filepath.Join(rt, "gopath"),
+		"GOMODCACHE=" + filepath.Join(rt, "gopath", "pkg", "mod"),
+		"GOCACHE=" + filepath.Join(rt, "gocache"),
+		"GOROOT=", "GOENV=off", "GOFLAGS=", "GOTOOLCHAIN=local", "GOWORK=off",
+		"CGO_ENABLED=0", "GOOS=windows", "GOARCH=amd64",
 	}
-	tmp := filepath.Join(rt, "gotmp")
-	os.RemoveAll(tmp)
-	if err := unzip(zipPath, tmp); err != nil {
-		return "", err
-	}
-	os.Rename(filepath.Join(tmp, "go"), filepath.Join(rt, "go"))
-	os.RemoveAll(tmp)
-	os.Remove(zipPath)
-	return local, nil
+}
+
+// goBuild compiles the program in work. -trimpath matters: without it the
+// finished game would contain folder names of this PC, such as the user name.
+func goBuild(goExe, work, out string) error {
+	return runCmd(work, goEnv(), goExe, "build", "-trimpath", "-buildvcs=false", "-ldflags", "-H windowsgui -s -w", "-o", out, ".")
 }
 
 func npmCLI(nodeDir string) string {
@@ -624,37 +659,13 @@ func workDir(kind, title string) (string, error) {
 }
 
 func ensureNode() (string, error) {
-	nodeDir := filepath.Join(runtimeDir(), "node")
-	usable := func(dir string) bool {
-		for _, f := range []string{filepath.Join(dir, "node.exe"), npmCLI(dir)} {
-			if _, err := os.Stat(f); err != nil {
-				return false
-			}
-		}
-		return true
-	}
-	if usable(nodeDir) {
-		return nodeDir, nil
-	}
-	if p, err := exec.LookPath("node.exe"); err == nil && usable(filepath.Dir(p)) {
-		return filepath.Dir(p), nil
+	inner := "node-v" + nodeVersion + "-win-x64"
+	dir := filepath.Join(runtimeDir(), inner)
+	if _, err := os.Stat(npmCLI(dir)); err == nil {
+		return dir, nil
 	}
 	logLine(i18n.T("setupNode"))
-	rt := runtimeDir()
-	os.MkdirAll(rt, 0o755)
-	zipPath := filepath.Join(rt, "node.zip")
-	if err := download("https://nodejs.org/dist/v20.18.0/node-v20.18.0-win-x64.zip", "f5cea43414cc33024bbe5867f208d1c9c915d6a38e92abeee07ed9e563662297", zipPath); err != nil {
-		return "", err
-	}
-	tmp := filepath.Join(rt, "nodetmp")
-	os.RemoveAll(tmp)
-	if err := unzip(zipPath, tmp); err != nil {
-		return "", err
-	}
-	os.Rename(filepath.Join(tmp, "node-v20.18.0-win-x64"), nodeDir)
-	os.RemoveAll(tmp)
-	os.Remove(zipPath)
-	return nodeDir, nil
+	return dir, fetchTool("https://nodejs.org/dist/v"+nodeVersion+"/"+inner+".zip", nodeSHA, inner, inner)
 }
 
 func outDir() string {
@@ -784,11 +795,8 @@ func stubBytes(iconPath, title string) ([]byte, error) {
 	if err := writeIconResource(work, iconPath, title); err != nil {
 		return nil, err
 	}
-	rt := runtimeDir()
-	env := []string{"GOPATH=" + filepath.Join(rt, "gopath"), "GOMODCACHE=" + filepath.Join(rt, "gopath", "pkg", "mod"),
-		"GOCACHE=" + filepath.Join(rt, "gocache"), "CGO_ENABLED=0", "GOOS=windows", "GOARCH=amd64"}
 	logLine(i18n.T("stubBuilding"))
-	if err := runCmd(work, env, goExe, "build", "-buildvcs=false", "-ldflags", "-H windowsgui -s -w", "-o", "stub.exe", "."); err != nil {
+	if err := goBuild(goExe, work, "stub.exe"); err != nil {
 		return nil, err
 	}
 	return os.ReadFile(filepath.Join(work, "stub.exe"))
@@ -807,8 +815,8 @@ func buildLite(src, name string, width, height int, entry, dispMode, winMode, ic
 	if err != nil {
 		return "", err
 	}
-	for _, pair := range [][2]string{{"main.go", "main.go"}, {"i18n.go", "i18n.go"}, {"gomod.txt", "go.mod"}, {"gosum.txt", "go.sum"}} {
-		data, err := assets.ReadFile("assets/template-go/" + pair[0])
+	for _, pair := range [][2]string{{"main.go", "main.go"}, {"i18n.go", "i18n.go"}, {"gomod.txt", "go.mod"}, {"gosum.txt", "go.sum"}, {"../third-party-licenses.txt", "licenses.txt"}} {
+		data, err := assets.ReadFile(path.Join("assets/template-go", pair[0]))
 		if err != nil {
 			return "", err
 		}
@@ -823,18 +831,11 @@ func buildLite(src, name string, width, height int, entry, dispMode, winMode, ic
 	if err := writeConfig(work, title, width, height, entryFile, dispMode, winMode); err != nil {
 		return "", err
 	}
-	rt := runtimeDir()
-	env := []string{
-		"GOPATH=" + filepath.Join(rt, "gopath"),
-		"GOMODCACHE=" + filepath.Join(rt, "gopath", "pkg", "mod"),
-		"GOCACHE=" + filepath.Join(rt, "gocache"),
-		"CGO_ENABLED=0", "GOOS=windows", "GOARCH=amd64",
-	}
 	if err := writeIconResource(work, iconPath, title); err != nil {
 		logLine(i18n.T("iconSkip", err.Error()))
 	}
 	logLine(i18n.T("buildingLite"))
-	if err := runCmd(work, env, goExe, "build", "-buildvcs=false", "-ldflags", "-H windowsgui -s -w", "-o", "player.exe", "."); err != nil {
+	if err := goBuild(goExe, work, "player.exe"); err != nil {
 		return "", fmt.Errorf("%s", i18n.T("goBuildFail", err.Error()))
 	}
 	dest := filepath.Join(outDir(), safe+".exe")
@@ -887,10 +888,11 @@ func buildElectron(src, name string, width, height int, entry, dispMode, winMode
 	pkg := fmt.Sprintf(`{
   "name": "html-game", "version": "1.0.0", "description": %s, "main": "main.js",
   "scripts": {"dist": "electron-builder --win dir --x64"},
-  "devDependencies": {"electron": "31.7.7", "electron-builder": "24.13.3"},
+  "devDependencies": {"electron": "45.8.2", "electron-builder": "26.18.0"},
   "build": {"appId": "jp.html2exe.game", "productName": %s,
     "files": ["main.js", "config.json", "game/**/*"],
     "win": {"target": "dir", "signAndEditExecutable": false},
+    "electronFuses": {"runAsNode": false, "enableNodeOptionsEnvironmentVariable": false, "enableNodeCliInspectArguments": false},
     "directories": {"output": "release"}}
 }`, jsonStr(title), jsonStr(safe))
 	if icoErr == nil {
@@ -900,12 +902,20 @@ func buildElectron(src, name string, width, height int, entry, dispMode, winMode
 	if err := os.WriteFile(filepath.Join(work, "package.json"), []byte(pkg), 0o644); err != nil {
 		return "", "", "", err
 	}
+	// Every npm package is pinned with its checksum, and none may run a script.
+	lock, err := assets.ReadFile("assets/template-full/package-lock.json")
+	if err != nil {
+		return "", "", "", err
+	}
+	if err := os.WriteFile(filepath.Join(work, "package-lock.json"), lock, 0o644); err != nil {
+		return "", "", "", err
+	}
 	// node.exe is started directly, never through cmd.exe: a title such as
 	// "Rock & Roll" or a folder with spaces would break the command line.
 	node := filepath.Join(nodeDir, "node.exe")
 	env := []string{"CSC_IDENTITY_AUTO_DISCOVERY=false", "PATH=" + nodeDir + ";" + os.Getenv("PATH")}
 	logLine(i18n.T("partsDownloading"))
-	if err := runCmd(work, env, node, npmCLI(nodeDir), "install", "--no-audit", "--no-fund"); err != nil {
+	if err := runCmd(work, env, node, npmCLI(nodeDir), "ci", "--ignore-scripts", "--no-audit", "--no-fund"); err != nil {
 		return "", "", "", fmt.Errorf("%s", i18n.T("npmFail", err.Error()))
 	}
 	logLine(i18n.T("buildingFull"))
@@ -939,6 +949,13 @@ func buildFull(src, name string, width, height int, entry, dispMode, winMode, ic
 	// zip 化してスタブに結合 = 単体 exe
 	var buf strings.Builder
 	_ = buf
+	lic, err := assets.ReadFile("assets/third-party-licenses.txt")
+	if err != nil {
+		return "", err
+	}
+	if err := os.WriteFile(filepath.Join(unpacked, "LICENSES.launcher.txt"), lic, 0o644); err != nil {
+		return "", err
+	}
 	zipPath := filepath.Join(work, "app.zip")
 	if err := zipDir(unpacked, zipPath); err != nil {
 		return "", err

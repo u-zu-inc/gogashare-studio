@@ -45,7 +45,7 @@ you want）での応援も歓迎します（詳細は追って案内します）
   Steamworks連携（実績・クラウドセーブAPI・オーバーレイ作り込み）は
   含まれません。Steam CloudのAuto-Cloudには
   `%LOCALAPPDATA%\Html2ExeGames\<タイトル>` を指定してください。
-- **完全版（GUI既定・約120MB）:** Electron同梱の単体exeで、
+- **完全版（GUI既定・約170MB）:** Electron同梱の単体exeで、
   環境依存なくダブルクリックだけで動きます。1ファイルで渡す用です。
 - **軽量版（数MB）:** Microsoft WebView2で動きます（Windows 11標準、
   Windows 10でもEdgeがあれば通常あります）。試遊・友達に渡す用です。
@@ -63,9 +63,6 @@ you want）での応援も歓迎します（詳細は追って案内します）
   （`en-US`、`zh-TW`、`pt-BR` のような地域付き表記も可）。
 - 生成したゲームの案内文（WebView2未検出など）は、作ったPCではなく
   遊ぶPCの表示言語で出ます。
-
-注意: アラビア語は翻訳済みですが、GUIレイアウトは左→右のままです
-（UIツールキットの制約）。
 
 ## CLI（AIエージェント・スクリプト向け）
 
@@ -95,7 +92,7 @@ AIエージェント向けの skill パッケージ（`html2exe-skill.zip`）も
 ## SmartScreen警告について
 
 Html2Exeはまだコード署名されていません（署名の準備中です。
-[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) 参照）。そのため
+[CODE_SIGNING_POLICY.md](../CODE_SIGNING_POLICY.md) 参照）。そのため
 ダウンロード経由で入手した場合は初回起動時にSmartScreen警告が
 出ることがあります →「詳細情報」→「実行」。生成したゲームも
 無署名なので、ダウンロード配布した場合も同様です（作ったPCで
@@ -116,6 +113,6 @@ Html2Exeはまだコード署名されていません（署名の準備中です
 
 ## ライセンス
 
-MITライセンス（[LICENSE](LICENSE)）。Html2Exeで作ったゲームは作者のもので、商用販売も自由です。ロイヤリティも、生成物へのクレジット表記も不要です。改変版を公式のHtml2Exe by Gogashareと名乗ることだけ避けてください。第三者コンポーネントは
-[NOTICE](NOTICE)、プライバシーは [PRIVACY.md](PRIVACY.md)
+MITライセンス（[LICENSE](LICENSE)）。Html2Exeで作ったゲームは作者のもので、商用販売も自由です。ロイヤリティも、Html2Exeのクレジット表記も不要です。ゲームに入る部品のライセンス文は、ゲームと一緒に配られます。Steam用フォルダの `LICENSE` で始まるファイルは消さないでください（Fullはexeの中に入っています。Liteは `<ゲーム名>.exe --licenses` で表示します）。改変版を公式のHtml2Exe by Gogashareと名乗ることだけ避けてください。第三者コンポーネントは
+[NOTICE](NOTICE)、ライセンス全文は `THIRD-PARTY-LICENSES.txt`、プライバシーは [PRIVACY.md](PRIVACY.md)
 （テレメトリなし）、ソースからのビルドは [BUILDING.md](BUILDING.md)。

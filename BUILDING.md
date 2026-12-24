@@ -1,6 +1,6 @@
 # Building
 
-Needs Go 1.22 or later and Python 3.10 or later. One command makes every
+Needs Go 1.26 or later and Python 3.10 or later. One command makes every
 release file in `dist/`:
 
 ```

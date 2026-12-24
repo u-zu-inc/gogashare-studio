@@ -30,5 +30,5 @@ two are kept apart.
 - Studio has no update check, no telemetry and holds no tokens. The
   Gogashare sign-in is kept by the browser profile, as in any browser.
 
-Report a problem privately to the address on
-https://gogashare.com/ rather than in a public issue.
+Report a problem privately to gogashare@u-zu.co.jp rather than in a public
+issue.

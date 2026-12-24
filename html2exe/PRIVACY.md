@@ -9,13 +9,16 @@ Html2Exe runs entirely on your PC.
 - **First-build downloads.** The first time you build a game,
   Html2Exe downloads portable toolchains into a `_runtime` folder
   next to the app:
-  - Go 1.22.12 from `go.dev` (lite mode, and full mode with a custom
+  - Go 1.27.5 from `go.dev` (lite mode, and full mode with a custom
     icon)
-  - Node.js v20.18.0 from `nodejs.org` (full and Steam mode)
-  - In full and Steam mode, `npm install` then fetches `electron` and
-    `electron-builder` from the npm registry.
+  - Node.js v24.24.0 from `nodejs.org` (full and Steam mode)
+  - In full and Steam mode, `npm ci` then fetches `electron-builder` and
+    its parts from the npm registry, and Electron 45.8.2 from GitHub.
   The Go and Node.js downloads are checked against SHA-256 values written
-  in the source (`app/core.go`) before use.
+  in the source (`app/core.go`) before use, and every npm package against
+  the checksums in `package-lock.json`. No npm package may run an install
+  script. npm and electron-builder keep their usual download caches in
+  `%LOCALAPPDATA%` (`npm-cache`, `electron`, `electron-builder`).
   Those services see the usual connection metadata (such as your IP
   address) under their own privacy policies. Nothing about you or
   your game is sent.
@@ -25,6 +28,8 @@ Html2Exe runs entirely on your PC.
   `%LOCALAPPDATA%\Html2ExeGames\<title>`. Full-mode
   games are unpacked under `%LOCALAPPDATA%\Html2ExeFull\` on first
   launch.
+- **Nothing about your PC in the games.** Games are built without folder
+  names, so your Windows user name does not end up in them.
 - **Generated games.** A game exe produced by Html2Exe serves the
   game files from a local HTTP server bound to your own PC. What the
   game itself does (for example, if the game's own code contacts a

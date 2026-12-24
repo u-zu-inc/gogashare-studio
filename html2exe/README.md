@@ -55,7 +55,7 @@ local `_runtime` folder. No admin rights needed; later builds are fast.
   Steamworks. Steamworks features (achievements, Steam Cloud API,
   overlay integration) are not included; for Steam Cloud Auto-Cloud,
   point it at `%LOCALAPPDATA%\Html2ExeGames\<title>`.
-- **Full (GUI default, about 120 MB):** one self-contained exe with
+- **Full (GUI default, about 170 MB):** one self-contained exe with
   Electron bundled, so it runs anywhere with just a double-click.
   Good for handing a single file to someone.
 - **Lite (a few MB):** the game runs in Microsoft WebView2
@@ -74,9 +74,6 @@ local `_runtime` folder. No admin rights needed; later builds are fast.
   (regional forms like `en-US`, `zh-TW`, `pt-BR` also work).
 - Generated games show their few player messages (e.g. missing WebView2)
   in the language of the PC running the game, not the builder's PC.
-
-Note: Arabic text is translated, but the GUI layout stays left-to-right
-(a limitation of the UI toolkit).
 
 ## CLI (for AI agents and scripts)
 
@@ -107,8 +104,8 @@ AI coding agents is distributed alongside this app.
 
 ## SmartScreen warning
 
-Html2Exe is not code-signed yet (signing is being set up; see
-[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)), so Windows
+Html2Exe is not code-signed yet (see
+[CODE_SIGNING_POLICY.md](../CODE_SIGNING_POLICY.md)), so Windows
 SmartScreen may warn on first launch when the file was downloaded:
 choose **More info → Run anyway**. Games you generate are also
 unsigned, so the same applies when you distribute them by download
@@ -130,6 +127,6 @@ advance.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE). Games you build with Html2Exe are yours: sell them commercially, no royalty and no attribution required for the output. Please do not present modified versions as the official Html2Exe by Gogashare. Third-party components are
-listed in [NOTICE](NOTICE). Privacy: [PRIVACY.md](PRIVACY.md)
+MIT License — see [LICENSE](LICENSE). Games you build with Html2Exe are yours: sell them commercially, no royalty and no credit to Html2Exe needed. The licenses of the parts inside a game travel with it: leave the `LICENSE*` files of a Steam folder in place (Full keeps them inside; a Lite game shows them with `<game>.exe --licenses`). Please do not present modified versions as the official Html2Exe by Gogashare. Third-party components are
+listed in [NOTICE](NOTICE), their license texts are in `THIRD-PARTY-LICENSES.txt`. Privacy: [PRIVACY.md](PRIVACY.md)
 (no telemetry). Building from source: [BUILDING.md](BUILDING.md).

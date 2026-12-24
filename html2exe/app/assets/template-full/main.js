@@ -2,7 +2,7 @@
 // ローカルHTTPサーバー経由でゲームを配信する。
 // file:// では動かない fetch / ES Modules / Godot・Unity WebGL の
 // SharedArrayBuffer (COOP/COEP) にも対応するため。
-const { app, BrowserWindow, Menu, dialog } = require('electron');
+const { app, BrowserWindow, Menu, dialog, shell } = require('electron');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -368,7 +368,7 @@ setInterval(apply, 2000);
           return res.end('<!doctype html><html><head><meta charset="utf-8"><title>' + config.title + '</title><style>html,body{margin:0;padding:0;background:#000;height:100%}iframe{border:0;display:block;margin:0 auto;width:100%;height:100%}</style></head><body><iframe id="f" src="/' + (config.entry || 'index.html') + '?raw=1" allow="autoplay; fullscreen; gamepad"></iframe><script>' + js + '</' + 'script></body></html>');
         }
         const file = path.normalize(path.join(root, urlPath));
-        if (!file.startsWith(root)) { res.writeHead(403); return res.end('Forbidden'); }
+        if (!file.startsWith(root + path.sep)) { res.writeHead(403); return res.end('Forbidden'); }
         if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('Not Found: ' + urlPath); }
         res.writeHead(200, {
           'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
@@ -413,6 +413,14 @@ app.whenReady().then(async () => {
   win.webContents.on('did-fail-load', (_e, code, desc, url) => {
     dialog.showErrorBox(playerT('electronLoadTitle'), playerT('electronLoadBody', desc, code, url));
   });
-  win.loadURL(`http://127.0.0.1:${port}/`);
+  // Links to websites open in the player's browser, never inside the game.
+  const home = `http://127.0.0.1:${port}/`;
+  const outside = url => { if (/^https?:\/\//i.test(url)) shell.openExternal(url); };
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith(home) || url === 'about:blank') return { action: 'allow' };
+    outside(url); return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(home)) { e.preventDefault(); outside(url); } });
+  win.loadURL(home);
 });
 app.on('window-all-closed', () => app.quit());

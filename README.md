@@ -8,3 +8,4 @@ Turn HTML games into a Steam folder or a Windows exe.
   also usable alone ([日本語](html2exe/README.ja.md))
 
 Both come from the same release. MIT License. Building: [BUILDING.md](BUILDING.md).
+Security problems: [SECURITY.md](SECURITY.md).

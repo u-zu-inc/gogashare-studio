@@ -13,6 +13,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"os/exec"
 	"path"
 	"path/filepath"
 	"strings"
@@ -25,6 +26,9 @@ import (
 
 //go:embed all:game
 var gameEmbed embed.FS
+
+//go:embed licenses.txt
+var licenses []byte
 
 //go:embed config.json
 var configRaw []byte
@@ -165,6 +169,14 @@ func serveFile(w http.ResponseWriter, f fs.File, name string) {
 }
 
 func main() {
+	// game.exe --licenses shows the licenses of the parts inside this program
+	if len(os.Args) == 2 && os.Args[1] == "--licenses" {
+		f := filepath.Join(os.TempDir(), "html2exe-licenses.txt")
+		if os.WriteFile(f, licenses, 0o644) == nil {
+			_ = exec.Command("notepad.exe", f).Start()
+		}
+		return
+	}
 	cfg := config{Title: "HTML Game", Width: 1280, Height: 720, Entry: "index.html", DisplayMode: "auto"}
 	_ = json.Unmarshal(configRaw, &cfg)
 	if cfg.Width < 320 {

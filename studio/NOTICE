@@ -3,14 +3,15 @@ Copyright (c) 2026 U-ZU Inc.
 Licensed under the MIT License (see LICENSE).
 
 Third-party software in GogashareStudio.exe and gogashare-studio-cli.exe,
-at the versions pinned in studio/go.mod:
+at the versions pinned in studio/go.mod. The full license texts are in
+THIRD-PARTY-LICENSES.txt:
 
 - github.com/jchv/go-webview2 v0.0.0-20260205173254-56598839c808
   MIT License (Copyright (c) 2020 John Chadwick; some portions
   Copyright (c) 2017 Serge Zaitsev)
 - github.com/jchv/go-winloader v0.0.0-20250406163304-c1995be93bd1
   ISC License
-- golang.org/x/sys v0.0.0-20220715151400-c0bba94af5f8
+- golang.org/x/sys v0.51.0
   BSD 3-Clause License
 - Microsoft WebView2 Loader, redistributed by go-webview2
   BSD 3-Clause License (Copyright (C) Microsoft Corporation)

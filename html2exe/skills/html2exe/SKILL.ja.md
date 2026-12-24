@@ -57,7 +57,7 @@ HTML分析でタイトル・開始ページ・サイズ・表示モード・フ�
   Steamworks連携（実績・クラウドセーブAPI・オーバーレイ作り込み）は
   含まれません。Steam CloudのAuto-Cloudには
   `%LOCALAPPDATA%\Html2ExeGames\<タイトル>` を指定してください。
-- `-mode full`（約120MB）: Electron同梱の単体exe。1ファイルで渡す用。
+- `-mode full`（約170MB）: Electron同梱の単体exe。1ファイルで渡す用。
   初回はnpm経由で数分かかります。
 - `-mode lite`（CLI既定・数MB）: Microsoft WebView2で動作。
   Windows 11標準、Windows 10でもEdgeがあれば通常あります。

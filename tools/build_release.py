@@ -16,7 +16,7 @@ html2exe-cli.exe from it, so both zips contain the very same file.
 --signed-dir DIR replaces the exes by signed copies of the same name before
 packaging (for SignPath; nothing is sent from here).
 
-Needs Go 1.22+ and Python 3.10+. Zips are reproducible: fixed order and
+Needs Go 1.26+ and Python 3.10+. Zips are reproducible: fixed order and
 dates, no build paths in the exes (-trimpath).
 """
 import argparse
@@ -32,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDIO, H2E, DIST = ROOT / "studio", ROOT / "html2exe", ROOT / "dist"
+LICENSES = H2E / "app/assets/third-party-licenses.txt"
 ENV = dict(os.environ, CGO_ENABLED="0", GOOS="windows", GOARCH="amd64")
 EXES = {"GogashareStudio.exe": ("gui", [], "-H windowsgui "),
         "gogashare-studio-cli.exe": ("cli", ["-tags", "cli"], "")}
@@ -122,11 +123,11 @@ def main():
         pack(f"GogashareStudio-{version}-windows-amd64.zip",
              [(DIST / e, e) for e in (*EXES, "html2exe-cli.exe")]
              + [(STUDIO / f, f) for f in ("README.md", "README.ja.md", "PRIVACY.md", "NOTICE", "docs/SECURITY.md")]
-             + [(ROOT / "LICENSE", "LICENSE"), (H2E / "NOTICE", "NOTICE-Html2Exe.txt")]
+             + [(LICENSES, "THIRD-PARTY-LICENSES.txt"), (ROOT / "LICENSE", "LICENSE"), (H2E / "NOTICE", "NOTICE-Html2Exe.txt")]
              + tree(STUDIO / "skills", "skills")),
         pack(f"Html2Exe-{h2e_version}-windows-amd64.zip",
              [(DIST / e, e) for e in ("Html2Exe.exe", "html2exe-cli.exe")]
-             + [(H2E / f, f) for f in ("README.md", "README.ja.md", "PRIVACY.md", "LICENSE", "NOTICE")]),
+             + [(H2E / f, f) for f in ("README.md", "README.ja.md", "PRIVACY.md", "LICENSE", "NOTICE")] + [(LICENSES, "THIRD-PARTY-LICENSES.txt")]),
         pack("gogashare-studio-skill.zip", tree(STUDIO / "skills/gogashare-studio", "gogashare-studio")),
         pack("html2exe-skill.zip", tree(H2E / "skills/html2exe", "html2exe")),
     ]

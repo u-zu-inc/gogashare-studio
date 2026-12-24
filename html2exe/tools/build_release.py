@@ -21,7 +21,7 @@ Versioning: releases are tagged vMAJOR.MINOR.PATCH (SemVer). Pass
 is a development build: version string "dev", numeric file version
 0.0.0.0.
 
-Requires Go 1.22+ on PATH and Python 3. Works from Linux, macOS and
+Requires Go 1.26+ on PATH and Python 3. Works from Linux, macOS and
 Windows (all Go builds are CGO_ENABLED=0 cross-builds).
 """
 
@@ -153,6 +153,7 @@ def package(display):
             z.write(DIST / name, name)
         for name in ["README.md", "README.ja.md", "LICENSE", "NOTICE"]:
             z.write(ROOT / name, name)
+        z.write(APP / "assets/third-party-licenses.txt", "THIRD-PARTY-LICENSES.txt")
 
     skill_zip = DIST / "html2exe-skill.zip"
     skill_dir = ROOT / "skills" / "html2exe"
@@ -181,7 +182,7 @@ def main():
     args = ap.parse_args()
 
     if shutil.which("go") is None:
-        sys.exit("go not found on PATH (need Go 1.22+)")
+        sys.exit("go not found on PATH (need Go 1.26+)")
 
     display, numeric = parse_version(args.version)
     print(f"Building Html2Exe {display} (file version "

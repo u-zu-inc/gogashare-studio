@@ -75,7 +75,7 @@ favicon icon when detectable. Explicit flags always win. Use
   (achievements, Steam Cloud API, overlay integration) are NOT
   included. For Steam Cloud Auto-Cloud use
   `%LOCALAPPDATA%\Html2ExeGames\<title>`.
-- `-mode full` (~120 MB): one self-contained exe with Electron bundled.
+- `-mode full` (~170 MB): one self-contained exe with Electron bundled.
   Use to hand someone a single file that runs anywhere.
   First full/steam build downloads Electron via npm and takes minutes.
 - `-mode lite` (CLI default, a few MB): runs in Microsoft WebView2.
@@ -145,5 +145,5 @@ zipping the exe for distribution and including a one-line note
   the JSON `exe` field is the authoritative final path.
 - Do not rename the CLI's `_runtime` folder away between builds, or
   the next build re-downloads the toolchain.
-- Builds run `go build` / `npm install` under the hood and need
+- Builds run `go build` / `npm ci` under the hood and need
   network access on first use (go.dev / nodejs.org / npm registry).
