@@ -9,9 +9,14 @@ What will be signed, all built from this repository by GitHub Actions:
 `GogashareStudio.exe`, `gogashare-studio-cli.exe`, `Html2Exe.exe`,
 `html2exe-cli.exe`. Games made by users are never signed by this project.
 
-Before the first signed release this page will name the people who review
-changes and the people who approve each signing request by hand. Everyone with
-access uses multi-factor authentication.
+Team roles:
+
+- Authors and reviewers: [members of the u-zu-inc organization](https://github.com/orgs/u-zu-inc/people).
+  Each change proposed by a non-committer is reviewed by a team member.
+- Approvers: the organization owners. Each signing request is approved by
+  hand before a release is signed.
+
+Everyone with access uses multi-factor authentication.
 
 Until then, compare a download with `SHA256SUMS.txt` on the release page.
 

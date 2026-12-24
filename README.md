@@ -9,3 +9,4 @@ Turn HTML games into a Steam folder or a Windows exe.
 
 Both come from the same release. MIT License. Building: [BUILDING.md](BUILDING.md).
 Security problems: [SECURITY.md](SECURITY.md).
+Code signing policy: [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
