@@ -1,0 +1,514 @@
+{
+ "analyzeNoFixed": {
+  "en": "Analysis: no fixed size found (using defaults)",
+  "ja": "分析: 固定サイズは見つかりませんでした (既定値を使用)"
+ },
+ "analyzeNoHTML": {
+  "en": "Analysis: no .html file found",
+  "ja": "分析: .html が見つかりませんでした"
+ },
+ "analyzeNotFound": {
+  "en": "Analysis: input not found",
+  "ja": "分析: 対象が見つかりません"
+ },
+ "analyzePortrait": {
+  "en": "Analysis: this looks like a portrait game",
+  "ja": "分析: 縦長のゲームのようです"
+ },
+ "analyzeRead": {
+  "en": "Analysis: read %s",
+  "ja": "分析: %s を読みました"
+ },
+ "buildBtn": {
+  "en": "Build exe",
+  "ja": "exe を作る"
+ },
+ "builderFail": {
+  "en": "electron-builder failed: %s",
+  "ja": "electron-builder に失敗しました: %s"
+ },
+ "buildingFull": {
+  "en": "Building (full)...",
+  "ja": "ビルド中（完全版）..."
+ },
+ "buildingLite": {
+  "en": "Building (lite)...",
+  "ja": "ビルド中（軽量版）..."
+ },
+ "buildingSteam": {
+  "en": "Building (Steam folder)...",
+  "ja": "ビルド中（Steam用フォルダ）..."
+ },
+ "chooseGame": {
+  "en": "Please choose a game folder first.",
+  "ja": "ゲームフォルダを選んでください"
+ },
+ "defaultSize": {
+  "en": "Default size for this PC: %d x %d (you can change it)",
+  "ja": "このPCに合わせた既定サイズ: %d x %d（変更できます）"
+ },
+ "dispAuto": {
+  "en": "Auto: shrink to fit (recommended)",
+  "ja": "自動：全体が入るよう縮小（おすすめ）"
+ },
+ "dispFit": {
+  "en": "Always shrink to fit",
+  "ja": "必ず全体を縮小表示"
+ },
+ "dispScroll": {
+  "en": "Scroll",
+  "ja": "スクロール"
+ },
+ "displayGroup": {
+  "en": "Display mode (if the game overflows)",
+  "ja": "表示モード（画面がはみ出す場合）"
+ },
+ "displayInvalid": {
+  "en": "display must be auto, scroll or fit",
+  "ja": "display は auto|scroll|fit のいずれか"
+ },
+ "distNote": {
+  "en": "The finished exe goes into the dist-exe folder next to this app. The first build downloads tools and may take a few minutes.",
+  "ja": "完成した exe は、このアプリと同じ場所の dist-exe フォルダに入ります。初回だけ道具の自動ダウンロードで数分かかります。"
+ },
+ "dlgFile": {
+  "en": "Choose the game file",
+  "ja": "ゲームのファイルを選択"
+ },
+ "dlgFolder": {
+  "en": "Choose the game folder",
+  "ja": "ゲームフォルダを選択"
+ },
+ "dlgIcon": {
+  "en": "Choose an icon",
+  "ja": "アイコンを選択"
+ },
+ "doneLog": {
+  "en": "Done: %s",
+  "ja": "完成: %s"
+ },
+ "downloading": {
+  "en": "Downloading: %s",
+  "ja": "ダウンロード中: %s"
+ },
+ "dropHint": {
+  "en": "You can also drag & drop a file or folder onto this window.",
+  "ja": "ファイルやフォルダをこのウィンドウにドラッグ＆ドロップしても作れます。"
+ },
+ "electronLoadBody": {
+  "en": "%s (%s)\n%s\nCheck that game/index.html exists.",
+  "ja": "%s (%s)\n%s\ngame/index.html があるか確認してください。"
+ },
+ "electronLoadTitle": {
+  "en": "Load error",
+  "ja": "読み込みエラー"
+ },
+ "entryLog": {
+  "en": "Entry page: %s",
+  "ja": "開始ページ: %s"
+ },
+ "entryOpt": {
+  "en": "Entry page (optional)",
+  "ja": "開始ページ（任意）"
+ },
+ "errorPrefix": {
+  "en": "Error: %s",
+  "ja": "エラー: %s"
+ },
+ "filterGame": {
+  "en": "Games (*.html;*.htm;*.zip)|*.html;*.htm;*.zip|All files (*.*)|*.*",
+  "ja": "ゲーム (*.html;*.htm;*.zip)|*.html;*.htm;*.zip|すべて (*.*)|*.*"
+ },
+ "filterIcon": {
+  "en": "Icons (*.ico;*.png;*.jpg)|*.ico;*.png;*.jpg;*.jpeg|All files (*.*)|*.*",
+  "ja": "アイコン (*.ico;*.png;*.jpg)|*.ico;*.png;*.jpg;*.jpeg|すべて (*.*)|*.*"
+ },
+ "flagDisplay": {
+  "en": "auto (default), scroll or fit",
+  "ja": "auto (既定) | scroll | fit"
+ },
+ "flagIcon": {
+  "en": "default, preset:<number|name>, or an icon file path",
+  "ja": "default | preset:<番号|名前> | アイコンファイルのパス"
+ },
+ "flagJSON": {
+  "en": "Print the result as JSON",
+  "ja": "結果をJSONで標準出力に出す"
+ },
+ "flagLang": {
+  "en": "UI language code (html2exe-cli languages)",
+  "ja": "表示言語コード (html2exe-cli languages)"
+ },
+ "flagMode": {
+  "en": "lite (WebView2, default) | full (Electron, single exe) | steam (Electron folder for SteamPipe)",
+  "ja": "lite (WebView2, 既定) | full (Electron単体exe) | steam (SteamPipe用フォルダ)"
+ },
+ "flagNoAnalyze": {
+  "en": "Do not auto-configure from HTML analysis",
+  "ja": "HTML分析による自動設定をしない"
+ },
+ "flagOut": {
+  "en": "Folder to also copy the finished exe to",
+  "ja": "完成exeのコピー先フォルダ"
+ },
+ "flagQuiet": {
+  "en": "Suppress log output",
+  "ja": "ログを出さない"
+ },
+ "flagWindow": {
+  "en": "window (default), maximized or fullscreen",
+  "ja": "window (既定) | maximized | fullscreen"
+ },
+ "gameNameOpt": {
+  "en": "Game name (optional)",
+  "ja": "ゲーム名（任意）"
+ },
+ "gamePath": {
+  "en": "Game folder (or .html / .zip file)",
+  "ja": "ゲームフォルダ（または .html / .zip ファイル）"
+ },
+ "goBuildFail": {
+  "en": "go build failed: %s",
+  "ja": "go build に失敗しました: %s"
+ },
+ "height": {
+  "en": "Height",
+  "ja": "高さ"
+ },
+ "iconFileNotFound": {
+  "en": "Icon file not found: %s",
+  "ja": "アイコンファイルが見つかりません: %s"
+ },
+ "iconSkip": {
+  "en": "Skipped icon setup: %s",
+  "ja": "アイコン設定をスキップしました: %s"
+ },
+ "iconStandard": {
+  "en": "Standard icon (H2E)",
+  "ja": "標準アイコン（H2E）"
+ },
+ "iconUnsupported": {
+  "en": "Unsupported icon format (.ico / .png / .jpg)",
+  "ja": "対応していないアイコン形式です (.ico / .png / .jpg)"
+ },
+ "inputNotFound": {
+  "en": "Input not found: %s",
+  "ja": "入力が見つかりません: %s"
+ },
+ "mainExeMissing": {
+  "en": "The main exe was not generated",
+  "ja": "本体 exe が生成されませんでした"
+ },
+ "modeInvalid": {
+  "en": "mode must be lite, full or steam",
+  "ja": "mode は lite|full|steam のいずれか"
+ },
+ "noEntry": {
+  "en": "Entry page (.html) not found",
+  "ja": "開始ページ (.html) が見つかりません"
+ },
+ "npmFail": {
+  "en": "npm install failed: %s",
+  "ja": "npm install に失敗しました: %s"
+ },
+ "openFolder": {
+  "en": "Open output folder",
+  "ja": "完成フォルダを開く"
+ },
+ "partsDownloading": {
+  "en": "Downloading components (first time may take a few minutes)...",
+  "ja": "部品をダウンロード中（初回は数分かかります）..."
+ },
+ "playerLoadFail": {
+  "en": "Failed to load the game data.",
+  "ja": "ゲームデータの読み込みに失敗しました。"
+ },
+ "playerServerFail": {
+  "en": "Failed to start the local server.",
+  "ja": "ローカルサーバーを起動できませんでした。"
+ },
+ "playerWebView2": {
+  "en": "WebView2 runtime not found.\nPlease update Microsoft Edge, or install the Evergreen WebView2 Runtime.\nhttps://developer.microsoft.com/microsoft-edge/webview2/",
+  "ja": "WebView2 ランタイムが見つかりませんでした。\nMicrosoft Edge を最新に更新するか、「Evergreen WebView2 Runtime」をインストールしてください。\nhttps://developer.microsoft.com/microsoft-edge/webview2/"
+ },
+ "preset1": {
+  "en": "Dragon",
+  "ja": "ドラゴン"
+ },
+ "preset10": {
+  "en": "Castle",
+  "ja": "お城"
+ },
+ "preset11": {
+  "en": "Phoenix",
+  "ja": "フェニックス"
+ },
+ "preset12": {
+  "en": "Mushroom house",
+  "ja": "きのこの家"
+ },
+ "preset2": {
+  "en": "Rocket",
+  "ja": "ロケット"
+ },
+ "preset3": {
+  "en": "Sword and shield",
+  "ja": "剣と盾"
+ },
+ "preset4": {
+  "en": "Potion",
+  "ja": "ポーション"
+ },
+ "preset5": {
+  "en": "Treasure chest",
+  "ja": "宝箱"
+ },
+ "preset6": {
+  "en": "Ghost",
+  "ja": "おばけ"
+ },
+ "preset7": {
+  "en": "Gem",
+  "ja": "宝石"
+ },
+ "preset8": {
+  "en": "Robot",
+  "ja": "ロボット"
+ },
+ "preset9": {
+  "en": "Magic cat",
+  "ja": "魔法ネコ"
+ },
+ "presetNotFound": {
+  "en": "Preset not found: %s (see the icons command)",
+  "ja": "プリセットが見つかりません: %s (一覧は icons コマンド)"
+ },
+ "ranLog": {
+  "en": "Running: %s",
+  "ja": "実行しました: %s"
+ },
+ "recFlexible": {
+  "en": "Recommended: fills the screen, so match the PC size and start maximized",
+  "ja": "推奨: 画面いっぱいに広がるタイプのため、サイズはPCに合わせ、最大化で起動"
+ },
+ "recIcon": {
+  "en": "Recommended: use the game's favicon as the icon",
+  "ja": "推奨: ゲームのファビコンをアイコンに使用"
+ },
+ "recOversize": {
+  "en": "Recommended: larger than the screen, so use display mode fit (shrink to fit)",
+  "ja": "推奨: 画面より大きいため、表示モードは fit (全体を縮小表示)"
+ },
+ "recSize": {
+  "en": "Recommended: detected game size %dx%d",
+  "ja": "推奨: ゲームの大きさ %dx%d を検出"
+ },
+ "recTitle": {
+  "en": "Recommended: use the title \"%s\" as the game name",
+  "ja": "推奨: ゲーム名にタイトル「%s」"
+ },
+ "runFail": {
+  "en": "Could not run it: %s",
+  "ja": "実行できませんでした: %s"
+ },
+ "setupGo": {
+  "en": "First-time setup: downloading Go automatically (about 70 MB)",
+  "ja": "初回セットアップ: Go を自動ダウンロードします（約70MB）"
+ },
+ "setupNode": {
+  "en": "First-time setup: downloading Node.js automatically (about 30 MB)",
+  "ja": "初回セットアップ: Node.js を自動ダウンロードします（約30MB）"
+ },
+ "sizeGroup": {
+  "en": "Window size (game screen size)",
+  "ja": "ウィンドウサイズ（ゲーム画面の大きさ）"
+ },
+ "sizeMB": {
+  "en": "Size: %.1f MB",
+  "ja": "サイズ: %.1f MB"
+ },
+ "stubBuilding": {
+  "en": "Building the stub with your icon...",
+  "ja": "アイコン付きスタブをビルド中..."
+ },
+ "stubExtractFail": {
+  "en": "Failed to extract the game.\nCheck free disk space and your antivirus exclusions.\n%s",
+  "ja": "ゲームの展開に失敗しました。\n空き容量とウイルス対策ソフトの除外設定を確認してください。\n%s"
+ },
+ "stubLaunchFail": {
+  "en": "Failed to launch the game.\n%s",
+  "ja": "ゲームの起動に失敗しました。\n%s"
+ },
+ "stubMissing": {
+  "en": "Main program (game.exe) not found. Please rebuild the exe.",
+  "ja": "本体 (game.exe) が見つかりません。exe を作り直してください。"
+ },
+ "stubReadFail": {
+  "en": "Failed to read the exe file.",
+  "ja": "exe の読み込みに失敗しました。"
+ },
+ "tagline": {
+  "en": "Turn an HTML game into a Windows exe you can play with a double-click",
+  "ja": "HTMLゲームを、ダブルクリックで遊べる Windows exe に変換します"
+ },
+ "uiBuild": {
+  "en": "Build exe",
+  "ja": "exeを作る"
+ },
+ "uiBuildAnother": {
+  "en": "Build another game",
+  "ja": "別のゲームを作る"
+ },
+ "uiBuildSteam": {
+  "en": "Build Steam folder",
+  "ja": "Steamフォルダを作る"
+ },
+ "uiBuilding": {
+  "en": "Building…",
+  "ja": "ビルド中…"
+ },
+ "uiChangeGame": {
+  "en": "Choose a different game",
+  "ja": "別のゲームを選ぶ"
+ },
+ "uiChooseFile": {
+  "en": "Choose file",
+  "ja": "ファイルを選ぶ"
+ },
+ "uiChooseFolder": {
+  "en": "Choose folder",
+  "ja": "フォルダを選ぶ"
+ },
+ "uiDetails": {
+  "en": "Details",
+  "ja": "詳細設定"
+ },
+ "uiDetailsNote": {
+  "en": "Name · entry page · size · display",
+  "ja": "名前・開始ページ・画面サイズ・表示方法"
+ },
+ "uiDoneSteam": {
+  "en": "Your Steam folder is ready!",
+  "ja": "Steam用フォルダができました！"
+ },
+ "uiDoneTitle": {
+  "en": "Your exe is ready!",
+  "ja": "exeができました！"
+ },
+ "uiDropHere": {
+  "en": "Drop your game here",
+  "ja": "ゲームをここにドロップ"
+ },
+ "uiDropSub": {
+  "en": "Folder / .html / .zip — or click to choose",
+  "ja": "フォルダ / .html / .zip　・　クリックして選ぶこともできます"
+ },
+ "uiEntryChip": {
+  "en": "Entry: %s",
+  "ja": "開始ページ: %s"
+ },
+ "uiErrorTitle": {
+  "en": "Something went wrong",
+  "ja": "うまくいきませんでした"
+ },
+ "uiIconFile": {
+  "en": "Use my own image",
+  "ja": "自分の画像を使う"
+ },
+ "uiIconTitle": {
+  "en": "Icon",
+  "ja": "アイコン"
+ },
+ "uiLiteWarn": {
+  "en": "Lite needs the WebView2 runtime. It will not run on PCs without WebView2, or on Steam Deck (Proton). For Steam, use the STEAM folder output.",
+  "ja": "LiteはWebView2ランタイムが必要です。WebView2が無いPCと、Steam Deck（Proton）では動きません。Steamに出すならSTEAM（フォルダ出力）を使ってください。"
+ },
+ "uiLog": {
+  "en": "Log",
+  "ja": "ログ"
+ },
+ "uiModeFullCard": {
+  "en": "FULL — one file to share",
+  "ja": "FULL　1ファイルで渡す"
+ },
+ "uiModeFullNote": {
+  "en": "About 120 MB · runs anywhere",
+  "ja": "約120MB・どこでも動く"
+ },
+ "uiModeLiteCard": {
+  "en": "LITE — for playtests & friends",
+  "ja": "LITE　試遊・友達に渡す用"
+ },
+ "uiModeLiteNote": {
+  "en": "About 7 MB · needs WebView2",
+  "ja": "約7MB・WebView2が必要"
+ },
+ "uiModeSteamCard": {
+  "en": "STEAM — sell on Steam",
+  "ja": "STEAM　Steamで売る"
+ },
+ "uiModeSteamNote": {
+  "en": "Folder output · ready for a SteamPipe depot",
+  "ja": "フォルダで出る・SteamPipeのデポにそのまま載せられる"
+ },
+ "uiNoWebView2": {
+  "en": "The WebView2 runtime was not found, so the Html2Exe window cannot open.\nPlease update Microsoft Edge, or install the Evergreen WebView2 Runtime:\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\nYou can still build games with the command-line version (html2exe-cli.exe) in the same folder.",
+  "ja": "WebView2ランタイムが見つからないため、Html2Exeの画面を開けませんでした。\nMicrosoft Edgeを最新に更新するか、「Evergreen WebView2 Runtime」をインストールしてください。\nhttps://developer.microsoft.com/microsoft-edge/webview2/\n\n同じフォルダのCLI版（html2exe-cli.exe）では、そのままゲームをexe化できます。"
+ },
+ "uiPlayNow": {
+  "en": "Play now",
+  "ja": "今すぐ遊ぶ"
+ },
+ "uiSizeChip": {
+  "en": "Size: %d × %d",
+  "ja": "画面: %d × %d"
+ },
+ "uiSteamNote": {
+  "en": "This comes out as a folder, not a single exe. Upload the whole folder as your SteamPipe depot, and set the launch executable inside it in Steamworks.",
+  "ja": "単体exeではなくフォルダで出ます。フォルダごとSteamPipeのデポに載せ、Steamworksで中の起動exeを指定してください。"
+ },
+ "unsupportedInput": {
+  "en": "Unsupported input (use a folder, .html or .zip)",
+  "ja": "対応していない入力です（フォルダ / .html / .zip）"
+ },
+ "usageAnalyze": {
+  "en": "Usage: html2exe-cli analyze <input> [-json]",
+  "ja": "使い方: html2exe-cli analyze <入力> [-json]"
+ },
+ "usageBuild": {
+  "en": "Usage: html2exe-cli build <input> [options]",
+  "ja": "使い方: html2exe-cli build <入力> [オプション]"
+ },
+ "usageMain": {
+  "en": "Usage: html2exe-cli [-lang <code>] build <input> [options] | analyze <input> [-json] | icons | languages | version",
+  "ja": "使い方: html2exe-cli [-lang <コード>] build <入力> [オプション] | analyze <入力> [-json] | icons | languages | version"
+ },
+ "width": {
+  "en": "Width",
+  "ja": "幅"
+ },
+ "winFull": {
+  "en": "Start fullscreen",
+  "ja": "フルスクリーンで起動"
+ },
+ "winMax": {
+  "en": "Start maximized",
+  "ja": "最大化で起動"
+ },
+ "winNormal": {
+  "en": "Normal window (default)",
+  "ja": "通常ウィンドウ（既定）"
+ },
+ "windowGroup": {
+  "en": "Window at startup",
+  "ja": "起動時のウィンドウ"
+ },
+ "windowInvalid": {
+  "en": "window must be window, maximized or fullscreen",
+  "ja": "window は window|maximized|fullscreen のいずれか"
+ },
+ "windowTitle": {
+  "en": "html2exe - Turn HTML games into an exe",
+  "ja": "html2exe - HTMLゲームをexe化"
+ }
+}

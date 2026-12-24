@@ -1,0 +1,54 @@
+Html2Exe
+Copyright (c) 2026 U-ZU Inc.
+Licensed under the MIT License (see LICENSE).
+
+This product includes third-party software. The versions below are the
+ones pinned in app/go.mod / app/go.sum (and, for the lite player
+template, app/assets/template-go/gomod.txt / gosum.txt). License texts
+are available from each project's repository; the license names were
+confirmed against the LICENSE file shipped in each pinned module.
+
+Go dependencies (app and lite player template)
+-----------------------------------------------
+- github.com/jchv/go-webview2
+  v0.0.0-20260205173254-56598839c808 — MIT License
+  (Copyright (c) 2020 John Chadwick; some portions
+  Copyright (c) 2017 Serge Zaitsev)
+- github.com/jchv/go-winloader
+  v0.0.0-20250406163304-c1995be93bd1 — ISC License (indirect)
+- github.com/josephspurrier/goversioninfo v1.4.1 — MIT License
+- github.com/akavel/rsrc v0.10.2 — MIT License (indirect,
+  via goversioninfo)
+- golang.org/x/sys
+  v0.0.0-20210218145245-beda7e5e158e — BSD 3-Clause License (indirect)
+
+Microsoft WebView2 Loader
+-------------------------
+The Html2Exe GUI, lite-mode games, and the lite player template embed
+WebView2Loader.dll from the Microsoft WebView2 SDK, as redistributed
+by github.com/jchv/go-webview2 (webviewloader/sdk). The WebView2 SDK
+is redistributed under the BSD 3-Clause License
+(Copyright (C) Microsoft Corporation); see the LICENSE.txt shipped
+with that module. The WebView2 runtime itself is not bundled: it is
+the runtime already present on the player's PC (built into Windows 11;
+usually present on Windows 10 with Microsoft Edge).
+
+Tools downloaded at first build (not bundled in this repository)
+-----------------------------------------------------------------
+On the first build, Html2Exe downloads portable toolchains into a
+local _runtime folder next to the app:
+- Go 1.22.12 from go.dev — BSD 3-Clause License
+- Node.js v20.18.0 from nodejs.org — MIT License (with its own
+  third-party notices)
+Full and Steam modes additionally install, via npm, electron 31.7.7 and
+electron-builder 24.13.3 (both MIT License; Electron bundles Chromium
+and other third-party components under their own licenses). Those
+components end up in full/steam-mode games the user generates; they are
+not part of Html2Exe's own binaries.
+
+Assets
+------
+The preset icons in app/assets/icons/ (p01-p12) and the default icon
+were created for this project (the presets with AI image generation)
+and are distributed under the same MIT License as the rest of the
+project.

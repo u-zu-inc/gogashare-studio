@@ -1,0 +1,22 @@
+# Built binaries — never commit these. Releases are built from source
+# in CI (see BUILDING.md and .github/workflows/build.yml).
+*.exe
+*.dll
+*.syso
+dist/
+dist-app/
+dist-exe/
+
+# Embedded full-mode stub, rebuilt from app/assets/stub-src/ in CI
+app/assets/stub.exe
+
+# Runtime downloads and build leftovers (created next to the app)
+_runtime/
+work-lite/
+work-full/
+work-stub/
+
+# Local tooling
+__pycache__/
+*.pyc
+.DS_Store

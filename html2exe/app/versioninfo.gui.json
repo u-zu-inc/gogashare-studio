@@ -1,0 +1,21 @@
+{
+  "FixedFileInfo": {
+    "FileVersion": { "Major": 0, "Minor": 0, "Patch": 0, "Build": 0 },
+    "ProductVersion": { "Major": 0, "Minor": 0, "Patch": 0, "Build": 0 }
+  },
+  "StringFileInfo": {
+    "CompanyName": "U-ZU Inc.",
+    "FileDescription": "Html2Exe - turn HTML games into a Windows exe",
+    "FileVersion": "0.0.0.0",
+    "InternalName": "Html2Exe",
+    "LegalCopyright": "Copyright (c) 2026 U-ZU Inc.",
+    "OriginalFilename": "Html2Exe.exe",
+    "ProductName": "Html2Exe",
+    "ProductVersion": "0.0.0.0"
+  },
+  "VarFileInfo": {
+    "Translation": { "LangID": 1033, "CharsetID": 1200 }
+  },
+  "IconPath": "icon.ico",
+  "ManifestPath": "app.manifest"
+}

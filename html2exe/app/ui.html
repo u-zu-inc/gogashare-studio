@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Html2Exe</title>
+<style>
+  :root{ color-scheme:dark;
+    --bg:#070b18; --panel:#0b1226; --panel2:#101d3d; --line:#22345e;
+    --text:#eef2ff; --muted:#94a3c8; --dim:#7d8db3;
+    --sky:#38bdf8; --amber:#f59e0b; --amber2:#fbbf24; --danger:#f87171; --ok:#34d399;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(900px 500px at 50% -10%, #16265c 0%, var(--bg) 60%);
+    color:var(--text);
+    font-family:"Segoe UI","Yu Gothic UI","Microsoft YaHei UI","Malgun Gothic","Nirmala UI","Leelawadee UI","Myanmar Text","Ebrima",system-ui,sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:18px 20px 26px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .logo{
+    direction:ltr;
+    width:46px;height:46px;border-radius:13px;background:#101d3d;border:2px solid var(--sky);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;letter-spacing:.02em;
+    box-shadow:0 6px 22px rgba(56,189,248,.25);flex:none;
+  }
+  .logo b{color:var(--amber2)}
+  .brand{font-size:24px;font-weight:900;letter-spacing:.03em;line-height:1.05}
+  .tagline{font-size:12px;color:var(--muted);margin-top:3px}
+  .lang{margin-inline-start:auto}
+  .joined *{letter-spacing:normal!important}
+  /* No black (900) weight exists for these scripts; Windows would swap in another typeface. */
+  .joined .card .t,.joined .build{font-weight:700}
+  select,input[type=text],input[type=number]{
+    background:#0e1834;color:var(--text);border:1px solid var(--line);border-radius:10px;
+    padding:9px 11px;font-size:14px;font-family:inherit;
+  }
+  select:focus,input:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  .lang select{font-size:13px;padding:7px 9px;border-radius:999px}
+
+  /* ---- stage ---- */
+  .stage{
+    position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(#1b2a5e 0%,#3b2a6e 54%,#0f3d3a 55%,#0a2e2a 100%);
+    min-height:264px;display:flex;align-items:center;justify-content:center;text-align:center;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .stage.drag{border-color:var(--amber2);box-shadow:0 0 0 3px rgba(251,191,36,.45),0 14px 44px rgba(0,0,0,.5)}
+  .stars i{position:absolute;border-radius:50%;background:#fff;opacity:.85}
+  .moon{position:absolute;top:34px;right:64px;width:52px;height:52px;border-radius:50%;
+    background:#fde68a;box-shadow:0 0 36px rgba(245,158,11,.8)}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#14532d,#0a2e2a);opacity:.55}
+  .stage-inner{position:relative;z-index:2;padding:34px 24px;width:100%}
+  .play{
+    width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;margin:0 auto;
+    background:linear-gradient(180deg,var(--amber2),var(--amber));color:#231300;font-size:36px;
+    display:flex;align-items:center;justify-content:center;padding-left:6px;
+    box-shadow:0 12px 38px rgba(245,158,11,.55);
+  }
+  .play:hover{filter:brightness(1.07)}
+  .stage h1{font-size:24px;margin:16px 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  .stage .sub{font-size:13px;color:#cbd5f5;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+  .pickrow{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .ghost{
+    background:rgba(11,18,38,.82);color:var(--text);border:1px solid #33507e;border-radius:999px;
+    padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .ghost:hover{border-color:var(--sky)}
+  .game-icon{width:92px;height:92px;border-radius:22px;object-fit:cover;margin:0 auto;display:block;
+    border:2px solid rgba(255,255,255,.35);box-shadow:0 14px 36px rgba(0,0,0,.55);background:#101d3d}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .chip{background:rgba(7,11,24,.72);border:1px solid #33507e;border-radius:999px;
+    padding:6px 12px;font-size:12px;color:#cbd5f5;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .done-badge{font-size:44px;line-height:1}
+
+  /* ---- mode cards ---- */
+  .modes{display:flex;gap:12px;margin-top:16px}
+  .card{
+    flex:1;text-align:start;background:var(--panel);color:var(--text);cursor:pointer;font-family:inherit;
+    border:2px solid var(--line);border-radius:16px;padding:15px 17px;
+  }
+  .card .t{font-size:17px;font-weight:900;letter-spacing:.02em}
+  .card .n{font-size:13px;color:var(--muted);margin-top:5px}
+  .card[aria-checked=true]{border-color:var(--sky);background:#0e2a44;box-shadow:0 8px 28px rgba(56,189,248,.18)}
+  .card.full[aria-checked=true]{border-color:var(--amber2);background:#2a1f08;box-shadow:0 8px 28px rgba(245,158,11,.20)}
+  .card.steam[aria-checked=true]{border-color:#a78bfa;background:#1e1540;box-shadow:0 8px 28px rgba(167,139,250,.22)}
+  .warn{
+    display:none;margin-top:12px;background:#2a1608;border:1px solid #92400e;color:#fcd9a8;
+    border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.55;
+  }
+  .warn.show{display:block}
+
+  /* ---- icons ---- */
+  .section{margin-top:18px}
+  .section h2{font-size:13px;letter-spacing:.14em;color:var(--dim);margin:0 0 10px;text-transform:uppercase}
+  .icons{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+  .icon-btn{
+    flex:none;width:88px;background:var(--panel);border:2px solid var(--line);border-radius:16px;
+    padding:8px 4px 6px;cursor:pointer;color:var(--muted);font-family:inherit;
+  }
+  .icon-btn img{width:48px;height:48px;border-radius:12px;object-fit:cover;display:block;margin:0 auto}
+  .icon-btn span{display:block;font-size:10px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn[aria-checked=true]{border-color:var(--amber2);color:var(--text);background:#2a1f08}
+  .icon-btn .own{height:48px;display:flex;align-items:center;justify-content:center;font-size:24px}
+
+  /* ---- build ---- */
+  .build{
+    width:100%;margin-top:18px;border:0;border-radius:16px;padding:19px;cursor:pointer;
+    background:linear-gradient(180deg,var(--amber2),var(--amber));color:#231300;
+    font-size:20px;font-weight:900;letter-spacing:.05em;font-family:inherit;
+    box-shadow:0 10px 30px rgba(245,158,11,.35);
+  }
+  .build:hover:not(:disabled){filter:brightness(1.06)}
+  .build:disabled{opacity:.45;cursor:default;box-shadow:none}
+  .progress{direction:ltr;display:none;margin-top:14px;height:12px;border-radius:999px;background:#101d3d;overflow:hidden;border:1px solid var(--line)}
+  .progress.show{display:block}
+  .progress i{display:block;height:100%;width:38%;border-radius:999px;
+    background:linear-gradient(90deg,var(--sky),var(--amber2));animation:slide 1.15s ease-in-out infinite alternate}
+  @keyframes slide{from{margin-left:0}to{margin-left:62%}}
+  .status{margin-top:10px;font-size:13px;color:var(--muted);min-height:18px;text-align:center}
+  .error{
+    display:none;margin-top:14px;background:#2b0f14;border:1px solid #9f1239;color:#fecdd3;
+    border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;
+  }
+  .error.show{display:block}
+  .error b{display:block;margin-bottom:4px;color:#fff}
+
+  details{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+  summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary .note{color:var(--dim);font-weight:400;font-size:12px;margin-inline-start:8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:6px 0 16px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .field input,.field select{width:100%}
+  .row2{display:flex;gap:10px}.row2>*{flex:1}
+  .logbox{
+    background:#05080f;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:16px;
+    font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.6;color:#a5b4d4;
+    max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;unicode-bidi:plaintext;
+  }
+  .foot{margin-top:16px;font-size:12px;color:var(--dim);line-height:1.6;text-align:center}
+  @media (max-width:640px){
+    .modes{flex-direction:column}.grid{grid-template-columns:1fr}
+    .brand{font-size:20px}.tagline{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">H<b>2</b>E</div>
+    <div>
+      <div class="brand">HTML2EXE</div>
+      <div class="tagline" id="tagline"></div>
+    </div>
+    <div class="lang">
+      <select id="langSel" aria-label="Language"></select>
+    </div>
+  </header>
+
+  <section class="stage" id="stage">
+    <div class="stars" aria-hidden="true">
+      <i style="top:26px;left:44px;width:7px;height:7px"></i>
+      <i style="top:58px;left:170px;width:5px;height:5px;background:#fde68a"></i>
+      <i style="top:36px;right:180px;width:6px;height:6px"></i>
+      <i style="top:96px;left:90px;width:4px;height:4px"></i>
+      <i style="top:110px;right:90px;width:4px;height:4px;background:#fde68a"></i>
+    </div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="ground" aria-hidden="true"></div>
+    <div class="stage-inner" id="stageInner"></div>
+  </section>
+
+  <div class="modes" role="radiogroup" aria-label="Mode">
+    <button type="button" class="card steam" id="cardSteam" role="radio" aria-checked="false">
+      <div class="t" id="steamTitle"></div>
+      <div class="n" id="steamNote"></div>
+    </button>
+    <button type="button" class="card full" id="cardFull" role="radio" aria-checked="true">
+      <div class="t" id="fullTitle"></div>
+      <div class="n" id="fullNote"></div>
+    </button>
+    <button type="button" class="card" id="cardLite" role="radio" aria-checked="false">
+      <div class="t" id="liteTitle"></div>
+      <div class="n" id="liteNote"></div>
+    </button>
+  </div>
+  <div class="warn" id="liteWarn" role="note"></div>
+  <div class="warn" id="steamInfo" role="note" style="background:#171233;border-color:#6d5bd0;color:#ddd6fe"></div>
+
+  <div class="section">
+    <h2 id="iconTitle"></h2>
+    <div class="icons" id="iconRow" role="radiogroup" aria-label="Icon"></div>
+  </div>
+
+  <button type="button" class="build" id="buildBtn"></button>
+  <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="error" id="errorBox" role="alert"></div>
+
+  <details id="detailsBox">
+    <summary><span id="detailsTitle"></span><span class="note" id="detailsNote"></span></summary>
+    <div class="grid">
+      <div class="field"><label id="lblName" for="inName"></label><input type="text" id="inName"></div>
+      <div class="field"><label id="lblEntry" for="inEntry"></label><input type="text" id="inEntry" placeholder="index.html"></div>
+      <div class="field"><label id="lblSize"></label>
+        <div class="row2">
+          <input type="number" id="inWidth" min="320" step="2" aria-label="Width">
+          <input type="number" id="inHeight" min="240" step="2" aria-label="Height">
+        </div>
+      </div>
+      <div class="field"><label id="lblDisplay" for="inDisplay"></label>
+        <select id="inDisplay">
+          <option value="auto" id="optDispAuto"></option>
+          <option value="fit" id="optDispFit"></option>
+          <option value="scroll" id="optDispScroll"></option>
+        </select>
+      </div>
+      <div class="field"><label id="lblWindow" for="inWindow"></label>
+        <select id="inWindow">
+          <option value="window" id="optWinNormal"></option>
+          <option value="maximized" id="optWinMax"></option>
+          <option value="fullscreen" id="optWinFull"></option>
+        </select>
+      </div>
+      <div class="field"><label id="lblPath" for="inPath"></label><input type="text" id="inPath" readonly></div>
+    </div>
+  </details>
+
+  <details id="logDetails">
+    <summary><span id="logTitle"></span></summary>
+    <div class="logbox" id="logBox"></div>
+  </details>
+
+  <div class="foot" id="distNote"></div>
+  <div class="foot">Html2Exe by Gogashare · gogashare.com</div>
+</div>
+
+<script>
+"use strict";
+const S = window.__H2E__ || {};
+let T = S.strings || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (s, ...a) => { let i = 0; return String(s ?? "").replace(/%[ds]/g, () => a[i++]); };
+
+let mode = "full";                 // GUI default: Full (Steam / selling)
+let game = null;                   // {path,title,entry,width,height,iconDataUri}
+let iconSel = {kind:"default", index:0, path:""};
+let building = false;
+let lastDest = "";
+let lastMode = "full";
+let failedPath = "";               // input that could not be used (its reason is on screen)
+
+function setText(id, key){ const el = $(id); if (el) el.textContent = T[key] || key; }
+function applyStrings(){
+  const root = document.documentElement;
+  root.lang = S.lang || "en";
+  root.dir = /^(ar|fa|he|ur)$/.test(S.lang) ? "rtl" : "ltr";
+  // Scripts whose letters join or stack must not be spaced apart.
+  root.classList.toggle("joined", /^(ar|fa|ur|hi|mr|ne|bn|pa|gu|ta|te|kn|ml|si|my|km|lo|th)$/.test(S.lang));
+  setText("tagline","tagline");
+  setText("fullTitle","uiModeFullCard"); setText("fullNote","uiModeFullNote");
+  setText("liteTitle","uiModeLiteCard"); setText("liteNote","uiModeLiteNote");
+  setText("liteWarn","uiLiteWarn");
+  setText("steamTitle","uiModeSteamCard"); setText("steamNote","uiModeSteamNote");
+  setText("steamInfo","uiSteamNote");
+  setText("iconTitle","uiIconTitle");
+  setText("detailsTitle","uiDetails"); setText("detailsNote","uiDetailsNote");
+  setText("lblName","gameNameOpt"); setText("lblEntry","entryOpt");
+  setText("lblSize","sizeGroup"); setText("lblDisplay","displayGroup");
+  setText("lblWindow","windowGroup"); setText("lblPath","gamePath");
+  setText("optDispAuto","dispAuto"); setText("optDispFit","dispFit"); setText("optDispScroll","dispScroll");
+  setText("optWinNormal","winNormal"); setText("optWinMax","winMax"); setText("optWinFull","winFull");
+  setText("logTitle","uiLog"); setText("distNote","distNote");
+  updateBuildBtn();
+}
+function updateBuildBtn(){
+  $("buildBtn").textContent = "▶　" + (building ? (T.uiBuilding || "Building…")
+    : mode === "steam" ? (T.uiBuildSteam || "Build Steam folder") : (T.uiBuild || "Build exe"));
+  $("buildBtn").disabled = building || !game;
+}
+
+/* The language changes in place: the chosen game, settings, a running build
+   and a finished result all stay as they are. */
+async function applyLanguage(st){
+  S.lang = st.lang; T = st.strings;
+  (st.presetNames || []).forEach((n, i) => { if (S.presets && S.presets[i]) S.presets[i].name = n; });
+  $("langSel").value = st.lang;
+  const row = $("iconRow"), x = row.scrollLeft;
+  applyStrings(); renderIcons(); renderStage();
+  row.scrollLeft = x;
+  $("status").textContent = st.notice || (building ? (T.uiBuilding || "") : "");
+  if (failedPath && $("errorBox").classList.contains("show")) await analyze(failedPath);
+  $("langSel").focus();
+}
+
+/* ---------- stage ---------- */
+function renderStage(){
+  const el = $("stageInner");
+  if (lastDest){
+    el.innerHTML =
+      '<div class="done-badge" aria-hidden="true">🎉</div>' +
+      '<h1>' + esc(lastMode === "steam" ? T.uiDoneSteam : T.uiDoneTitle) + '</h1>' +
+      '<div class="sub">' + esc(lastDest) + '</div>' +
+      '<div class="pickrow">' +
+        '<button type="button" class="ghost" id="btnPlay">▶ ' + esc(T.uiPlayNow) + '</button>' +
+        '<button type="button" class="ghost" id="btnFolder">' + esc(T.openFolder) + '</button>' +
+        '<button type="button" class="ghost" id="btnAnother">' + esc(T.uiBuildAnother) + '</button>' +
+      '</div>';
+    $("btnPlay").onclick = () => call("h2eRun");
+    $("btnFolder").onclick = () => call("h2eOpenFolder");
+    $("btnAnother").onclick = () => { lastDest = ""; game = null; $("inPath").value = ""; renderStage(); updateBuildBtn(); };
+    return;
+  }
+  if (!game){
+    el.innerHTML =
+      '<button type="button" class="play" id="btnDrop" aria-label="' + esc(T.uiDropHere) + '">▶</button>' +
+      '<h1>' + esc(T.uiDropHere) + '</h1>' +
+      '<div class="sub">' + esc(T.uiDropSub) + '</div>' +
+      '<div class="pickrow">' +
+        '<button type="button" class="ghost" id="btnFolderPick">' + esc(T.uiChooseFolder) + '</button>' +
+        '<button type="button" class="ghost" id="btnFilePick">' + esc(T.uiChooseFile) + '</button>' +
+      '</div>';
+    $("btnDrop").onclick = pickFolder;
+    $("btnFolderPick").onclick = pickFolder;
+    $("btnFilePick").onclick = pickFile;
+    return;
+  }
+  const icon = game.iconDataUri || currentIconImg() || S.defaultIcon || "";
+  const chips = [];
+  if (game.entry) chips.push(fmt(T.uiEntryChip, game.entry));
+  if (game.width && game.height) chips.push(fmt(T.uiSizeChip, game.width, game.height));
+  chips.push(game.path);
+  el.innerHTML =
+    (icon ? '<img class="game-icon" alt="" src="' + icon + '">' : '<div class="done-badge">🎮</div>') +
+    '<h1>' + esc(game.title || game.path) + '</h1>' +
+    '<div class="chips">' + chips.map(c => '<span class="chip" title="' + esc(c) + '">' + esc(c) + '</span>').join("") + '</div>' +
+    '<div class="pickrow"><button type="button" class="ghost" id="btnChange">' + esc(T.uiChangeGame) + '</button></div>';
+  $("btnChange").onclick = pickFolder;
+}
+function currentIconImg(){
+  if (iconSel.kind === "preset" && S.presets && S.presets[iconSel.index-1]) return S.presets[iconSel.index-1].img;
+  if (iconSel.kind === "file") return iconSel.img || "";
+  return S.defaultIcon || "";
+}
+
+/* ---------- icons ---------- */
+function renderIcons(){
+  const row = $("iconRow");
+  row.innerHTML = "";
+  const add = (sel, img, label, own) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "icon-btn"; b.setAttribute("role","radio");
+    b.setAttribute("aria-checked", String(iconSel.kind === sel.kind && iconSel.index === sel.index));
+    b.title = label;
+    b.innerHTML = (own ? '<div class="own">🖼️</div>' : '<img alt="" src="' + img + '">') +
+                  '<span>' + esc(label) + '</span>';
+    b.onclick = () => {
+      if (sel.kind === "file"){ pickIcon(); return; }
+      iconSel = {kind:sel.kind, index:sel.index, path:"", img:""};
+      renderIcons(); if (game && !game.iconDataUri) renderStage();
+    };
+    row.appendChild(b);
+  };
+  add({kind:"default",index:0}, S.defaultIcon || "", T.iconStandard || "Standard");
+  (S.presets || []).forEach((p, i) => add({kind:"preset",index:i+1}, p.img, p.name));
+  add({kind:"file",index:-1}, "", T.uiIconFile || "My image", true);
+}
+
+/* ---------- mode ---------- */
+function setMode(m){
+  mode = m;
+  $("cardSteam").setAttribute("aria-checked", String(m === "steam"));
+  $("cardFull").setAttribute("aria-checked", String(m === "full"));
+  $("cardLite").setAttribute("aria-checked", String(m === "lite"));
+  $("liteWarn").classList.toggle("show", m === "lite");
+  $("steamInfo").classList.toggle("show", m === "steam");
+  updateBuildBtn();
+}
+$("cardSteam").onclick = () => setMode("steam");
+$("cardFull").onclick = () => setMode("full");
+$("cardLite").onclick = () => setMode("lite");
+
+/* ---------- native bridge ---------- */
+function call(name, arg){
+  const f = window[name];
+  if (typeof f !== "function") return Promise.resolve(null);
+  try { return Promise.resolve(arg === undefined ? f() : f(arg)); }
+  catch(e){ return Promise.reject(e); }
+}
+async function pickFolder(){ const p = await call("h2ePickFolder"); if (p) analyze(p); }
+async function pickFile(){ const p = await call("h2ePickFile"); if (p) analyze(p); }
+async function pickIcon(){
+  const r = await call("h2ePickIcon");
+  if (r && r.path){
+    iconSel = {kind:"file", index:-1, path:r.path, img:r.img || ""};
+    renderIcons(); if (game && !game.iconDataUri) renderStage();
+  }
+}
+async function analyze(path){
+  hideError();
+  const rec = await call("h2eAnalyze", path) || {};
+  failedPath = rec.problem ? path : "";
+  if (rec.problem){ game = null; lastDest = ""; renderStage(); updateBuildBtn(); showError(rec.problem + "\n" + path); return; }
+  game = {path, title:rec.title || "", entry:rec.entry || "",
+          width:rec.width || 0, height:rec.height || 0, iconDataUri:rec.iconDataUri || ""};
+  $("inPath").value = path;
+  if (rec.title) $("inName").value = rec.title;
+  $("inEntry").value = rec.entry || "";
+  if (rec.width) $("inWidth").value = rec.width;
+  if (rec.height) $("inHeight").value = rec.height;
+  if (rec.oversize) $("inDisplay").value = "fit";
+  else if (rec.flexible){ $("inDisplay").value = "auto"; $("inWindow").value = "maximized"; }
+  if (rec.iconPath){
+    iconSel = {kind:"file", index:-1, path:rec.iconPath, img:rec.iconDataUri || ""};
+    renderIcons();
+  }
+  lastDest = "";
+  renderStage(); updateBuildBtn();
+  $("buildBtn").focus();
+}
+
+/* ---------- build ---------- */
+function showError(msg){
+  const b = $("errorBox");
+  b.innerHTML = "<b>" + esc(T.uiErrorTitle || "Error") + "</b>" + esc(msg);
+  b.classList.add("show");
+}
+function hideError(){ $("errorBox").classList.remove("show"); }
+$("buildBtn").onclick = async () => {
+  if (!game || building) return;
+  hideError();
+  building = true; lastMode = mode; updateBuildBtn();
+  $("progress").classList.add("show");
+  $("status").textContent = T.uiBuilding || "";
+  const opts = {
+    path: game.path, mode,
+    name: $("inName").value.trim(),
+    entry: $("inEntry").value.trim(),
+    width: parseInt($("inWidth").value, 10) || 0,
+    height: parseInt($("inHeight").value, 10) || 0,
+    display: $("inDisplay").value,
+    window: $("inWindow").value,
+    iconKind: iconSel.kind, iconIndex: iconSel.index, iconPath: iconSel.path || ""
+  };
+  try { await call("h2eBuild", JSON.stringify(opts)); }
+  catch(e){ onBuildEnd(false, String(e)); }
+};
+function onBuildEnd(ok, payload){
+  building = false;
+  $("progress").classList.remove("show");
+  $("status").textContent = "";
+  if (ok){ lastDest = payload; renderStage(); }
+  else { showError(payload); $("logDetails").open = true; }
+  updateBuildBtn();
+}
+
+/* ---------- events from Go ---------- */
+window.h2eEvent = ev => {
+  if (!ev) return;
+  if (ev.type === "log"){
+    const box = $("logBox");
+    box.textContent += ev.text + "\n";
+    box.scrollTop = box.scrollHeight;
+    if (building) $("status").textContent = ev.text;
+  } else if (ev.type === "drop"){
+    analyze(ev.path);
+  } else if (ev.type === "done"){
+    onBuildEnd(true, ev.dest);
+  } else if (ev.type === "error"){
+    onBuildEnd(false, ev.message);
+  } else if (ev.type === "notice"){
+    $("status").textContent = ev.message;
+  }
+};
+
+/* HTML5 drop must never navigate the tool window to the dropped file.
+   The real path arrives from the native side (WM_DROPFILES). */
+["dragenter","dragover"].forEach(t => addEventListener(t, e => {
+  e.preventDefault(); $("stage").classList.add("drag");
+}));
+["dragleave","drop"].forEach(t => addEventListener(t, e => {
+  e.preventDefault(); $("stage").classList.remove("drag");
+}));
+
+/* Enter builds (when not typing in a field / choosing an option). */
+addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const tag = (document.activeElement || {}).tagName;
+  if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+  if (game && !building) $("buildBtn").click();
+});
+
+/* ---------- init ---------- */
+(function init(){
+  const sel = $("langSel");
+  (S.langs || []).forEach(l => {
+    const o = document.createElement("option");
+    o.value = l.code; o.textContent = l.name;
+    if (l.code === S.lang) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.onchange = async () => {
+    const st = await call("h2eSetLanguage", sel.value);
+    if (st && st.strings) applyLanguage(st);
+  };
+  $("inWidth").value = S.defWidth || 1280;
+  $("inHeight").value = S.defHeight || 720;
+  applyStrings();
+  setMode("full");
+  renderIcons();
+  renderStage();
+  updateBuildBtn();
+  call("h2eReady");
+  if (S.initialPath) analyze(S.initialPath);
+})();
+</script>
+</body>
+</html>

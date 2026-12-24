@@ -1,0 +1,3 @@
+module sfxstub
+
+go 1.22

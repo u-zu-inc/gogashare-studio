@@ -1,0 +1,34 @@
+{
+  "FixedFileInfo": {
+    "FileVersion": {
+      "Major": 0,
+      "Minor": 0,
+      "Patch": 0,
+      "Build": 0
+    },
+    "ProductVersion": {
+      "Major": 0,
+      "Minor": 0,
+      "Patch": 0,
+      "Build": 0
+    }
+  },
+  "StringFileInfo": {
+    "CompanyName": "U-ZU Inc.",
+    "FileDescription": "Gogashare Studio command line and MCP server",
+    "FileVersion": "0.0.0.0",
+    "InternalName": "gogashare-studio-cli",
+    "LegalCopyright": "Copyright (c) 2026 U-ZU Inc.",
+    "OriginalFilename": "gogashare-studio-cli.exe",
+    "ProductName": "Gogashare Studio",
+    "ProductVersion": "0.0.0.0"
+  },
+  "VarFileInfo": {
+    "Translation": {
+      "LangID": 1033,
+      "CharsetID": 1200
+    }
+  },
+  "IconPath": "assets/gogashare-studio.ico",
+  "ManifestPath": "app.manifest"
+}

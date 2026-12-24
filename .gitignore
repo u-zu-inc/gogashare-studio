@@ -1,0 +1,7 @@
+*.exe
+*.dll
+*.syso
+dist/
+_runtime/
+dist-exe/
+html2exe/PRE-PUBLISH-REPORT.md
