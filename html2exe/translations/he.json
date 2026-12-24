@@ -87,6 +87,7 @@
  "uiDropSub": "תיקייה / ‎.html / ‎.zip, או לחצו לבחירה",
  "uiEntryChip": "התחלה: %s",
  "uiErrorTitle": "משהו השתבש",
+ "uiFixTranslation": "שיפור התרגום",
  "uiIconFile": "שימוש בתמונה שלי",
  "uiIconTitle": "סמל",
  "uiLiteWarn": "Lite דורש WebView2. הוא לא יפעל במחשבים ללא WebView2 או ב-Steam Deck (Proton). עבור Steam השתמשו בתיקיית STEAM.",

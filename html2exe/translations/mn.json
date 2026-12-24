@@ -87,6 +87,7 @@
  "uiDropSub": "Хавтас / .html / .zip, эсвэл сонгохын тулд товшино уу",
  "uiEntryChip": "Эхлэл: %s",
  "uiErrorTitle": "Ямар нэг алдаа гарлаа",
+ "uiFixTranslation": "Орчуулгыг сайжруулах",
  "uiIconFile": "Өөрийн зургийг ашиглах",
  "uiIconTitle": "Дүрс",
  "uiLiteWarn": "Lite-д WebView2 шаардлагатай. WebView2 байхгүй компьютер болон Steam Deck (Proton) дээр ажиллахгүй. Steam-д STEAM хавтсыг ашиглана уу.",

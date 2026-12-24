@@ -66,6 +66,12 @@ func languageState(code string) map[string]any {
 	return st
 }
 
+// fixTranslationURL is the page where people check the texts of one language.
+// The browser opens it only on a click; the app itself sends nothing.
+func fixTranslationURL() string {
+	return "https://gogashare.com/translate.html?lang=" + i18n.Current()
+}
+
 var uiStringKeys = []string{
 	"tagline", "uiDropHere", "uiDropSub", "uiChooseFolder", "uiChooseFile",
 	"uiModeSteamCard", "uiModeSteamNote", "uiSteamNote",
@@ -76,7 +82,7 @@ var uiStringKeys = []string{
 	"dispAuto", "dispFit", "dispScroll", "winNormal", "winMax", "winFull",
 	"uiBuild", "uiBuildSteam", "uiBuilding", "uiDoneTitle", "uiDoneSteam",
 	"uiPlayNow", "openFolder", "uiBuildAnother", "uiLog", "uiErrorTitle",
-	"uiEntryChip", "uiSizeChip", "uiChangeGame", "distNote",
+	"uiEntryChip", "uiSizeChip", "uiChangeGame", "distNote", "uiFixTranslation",
 }
 
 func assetDataURI(name string) string {

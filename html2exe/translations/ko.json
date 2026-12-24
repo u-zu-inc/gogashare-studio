@@ -102,6 +102,7 @@
  "uiDropSub": "폴더 / .html / .zip — 클릭해서 선택할 수도 있습니다",
  "uiEntryChip": "시작 페이지: %s",
  "uiErrorTitle": "문제가 발생했습니다",
+ "uiFixTranslation": "번역 고치기",
  "uiIconFile": "내 이미지 사용",
  "uiIconTitle": "아이콘",
  "uiLiteWarn": "Lite에는 WebView2 런타임이 필요합니다. WebView2가 없는 PC와 Steam Deck(Proton)에서는 실행되지 않습니다. Steam에 올리려면 STEAM 폴더 출력을 사용하세요.",

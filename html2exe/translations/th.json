@@ -102,6 +102,7 @@
  "uiDropSub": "โฟลเดอร์ / .html / .zip — หรือคลิกเพื่อเลือก",
  "uiEntryChip": "หน้าเริ่มต้น: %s",
  "uiErrorTitle": "เกิดข้อผิดพลาด",
+ "uiFixTranslation": "ช่วยแก้คำแปล",
  "uiIconFile": "ใช้ภาพของฉันเอง",
  "uiIconTitle": "ไอคอน",
  "uiLiteWarn": "Lite ต้องใช้รันไทม์ WebView2 จะไม่ทำงานบน PC ที่ไม่มี WebView2 หรือบน Steam Deck (Proton) สำหรับ Steam ให้ใช้ผลลัพธ์แบบโฟลเดอร์ STEAM",

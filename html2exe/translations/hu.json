@@ -87,6 +87,7 @@
  "uiDropSub": "Mappa / .html / .zip, vagy kattints a kiválasztáshoz",
  "uiEntryChip": "Kezdés: %s",
  "uiErrorTitle": "Valami hiba történt",
+ "uiFixTranslation": "Fordítás javítása",
  "uiIconFile": "Saját kép használata",
  "uiIconTitle": "Ikon",
  "uiLiteWarn": "A Lite-hoz WebView2 kell. Nem fut WebView2 nélküli gépen, sem Steam Decken (Proton). Steamhez a STEAM mappát használd.",

@@ -87,6 +87,7 @@
  "uiDropSub": "Папка / .html / .zip, или кликнете за избор",
  "uiEntryChip": "Почеток: %s",
  "uiErrorTitle": "Нешто тргна наопаку",
+ "uiFixTranslation": "Подобри го преводот",
  "uiIconFile": "Моја слика",
  "uiIconTitle": "Икона",
  "uiLiteWarn": "За Lite е потребен WebView2. Не работи на компјутери без WebView2 ниту на Steam Deck (Proton). За Steam користете ја папката STEAM.",

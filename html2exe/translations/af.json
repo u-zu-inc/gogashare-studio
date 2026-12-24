@@ -87,6 +87,7 @@
  "uiDropSub": "Vouer / .html / .zip, of klik om te kies",
  "uiEntryChip": "Begin: %s",
  "uiErrorTitle": "Iets het verkeerd geloop",
+ "uiFixTranslation": "Verbeter die vertaling",
  "uiIconFile": "Gebruik my eie prent",
  "uiIconTitle": "Ikoon",
  "uiLiteWarn": "Lite benodig WebView2. Dit werk nie op rekenaars sonder WebView2 of op Steam Deck (Proton) nie. Gebruik die STEAM-vouer vir Steam.",

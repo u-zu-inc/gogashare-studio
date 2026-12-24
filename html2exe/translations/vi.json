@@ -102,6 +102,7 @@
  "uiDropSub": "Thư mục / .html / .zip — hoặc nhấp để chọn",
  "uiEntryChip": "Trang bắt đầu: %s",
  "uiErrorTitle": "Đã xảy ra lỗi",
+ "uiFixTranslation": "Cải thiện bản dịch",
  "uiIconFile": "Dùng ảnh của tôi",
  "uiIconTitle": "Biểu tượng",
  "uiLiteWarn": "Lite cần runtime WebView2. Nó sẽ không chạy trên PC không có WebView2, hoặc trên Steam Deck (Proton). Để đưa lên Steam, hãy dùng đầu ra thư mục STEAM.",

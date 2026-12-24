@@ -87,6 +87,7 @@
  "uiDropSub": "Mape / .html / .zip vai noklikšķiniet, lai izvēlētos",
  "uiEntryChip": "Sākums: %s",
  "uiErrorTitle": "Radās problēma",
+ "uiFixTranslation": "Uzlabot tulkojumu",
  "uiIconFile": "Izmantot manu attēlu",
  "uiIconTitle": "Ikona",
  "uiLiteWarn": "Lite nepieciešams WebView2. Tas nedarbojas datoros bez WebView2 un Steam Deck (Proton). Steam vajadzībām izmantojiet STEAM mapi.",

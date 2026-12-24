@@ -87,6 +87,7 @@
  "uiDropSub": "फोल्डर / .html / .zip, किंवा निवडण्यासाठी क्लिक करा",
  "uiEntryChip": "सुरुवात: %s",
  "uiErrorTitle": "काहीतरी चुकले",
+ "uiFixTranslation": "भाषांतर सुधारा",
  "uiIconFile": "माझे चित्र वापरा",
  "uiIconTitle": "आयकॉन",
  "uiLiteWarn": "Lite साठी WebView2 आवश्यक आहे. WebView2 नसलेल्या संगणकांवर किंवा Steam Deck वर (Proton) हे चालणार नाही. Steam साठी STEAM फोल्डर वापरा.",

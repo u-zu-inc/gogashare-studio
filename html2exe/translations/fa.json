@@ -87,6 +87,7 @@
  "uiDropSub": "پوشه / .html / .zip، یا برای انتخاب کلیک کنید",
  "uiEntryChip": "شروع: %s",
  "uiErrorTitle": "مشکلی پیش آمد",
+ "uiFixTranslation": "بهبود ترجمه",
  "uiIconFile": "استفاده از تصویر خودم",
  "uiIconTitle": "نماد",
  "uiLiteWarn": "Lite به WebView2 نیاز دارد. روی رایانه‌های بدون WebView2 یا Steam Deck (Proton) اجرا نمی‌شود. برای Steam از پوشه STEAM استفاده کنید.",

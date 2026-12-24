@@ -87,6 +87,7 @@
  "uiDropSub": "Қалта / .html / .zip немесе таңдау үшін шертіңіз",
  "uiEntryChip": "Басы: %s",
  "uiErrorTitle": "Бірдеңе дұрыс болмады",
+ "uiFixTranslation": "Аударманы жақсарту",
  "uiIconFile": "Өз суретім",
  "uiIconTitle": "Белгіше",
  "uiLiteWarn": "Lite үшін WebView2 қажет. WebView2 жоқ компьютерлерде және Steam Deck-те (Proton) жұмыс істемейді. Steam үшін STEAM қалтасын пайдаланыңыз.",

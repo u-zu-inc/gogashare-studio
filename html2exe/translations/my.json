@@ -87,6 +87,7 @@
  "uiDropSub": "ဖိုင်တွဲ / .html / .zip သို့မဟုတ် ရွေးရန် နှိပ်ပါ",
  "uiEntryChip": "အစ: %s",
  "uiErrorTitle": "တစ်ခုခု မှားသွားသည်",
+ "uiFixTranslation": "ဘာသာပြန်ကို ပြင်ရန်",
  "uiIconFile": "ကိုယ်ပိုင်ပုံ သုံးရန်",
  "uiIconTitle": "အိုင်ကွန်",
  "uiLiteWarn": "Lite သည် WebView2 လိုအပ်သည်။ WebView2 မရှိသော ကွန်ပျူတာများနှင့် Steam Deck (Proton) တွင် အလုပ်မလုပ်ပါ။ Steam အတွက် STEAM ဖိုင်တွဲကို သုံးပါ။",

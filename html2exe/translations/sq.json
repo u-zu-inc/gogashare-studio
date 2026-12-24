@@ -87,6 +87,7 @@
  "uiDropSub": "Dosje / .html / .zip, ose kliko për të zgjedhur",
  "uiEntryChip": "Fillimi: %s",
  "uiErrorTitle": "Diçka shkoi keq",
+ "uiFixTranslation": "Përmirëso përkthimin",
  "uiIconFile": "Përdor imazhin tim",
  "uiIconTitle": "Ikona",
  "uiLiteWarn": "Lite kërkon WebView2. Nuk punon në kompjuterë pa WebView2 as në Steam Deck (Proton). Për Steam, përdor dosjen STEAM.",

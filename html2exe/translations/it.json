@@ -87,6 +87,7 @@
  "uiDropSub": "Cartella / .html / .zip, oppure fai clic per scegliere",
  "uiEntryChip": "Inizio: %s",
  "uiErrorTitle": "Qualcosa è andato storto",
+ "uiFixTranslation": "Migliora la traduzione",
  "uiIconFile": "Usa la mia immagine",
  "uiIconTitle": "Icona",
  "uiLiteWarn": "Lite richiede il runtime WebView2. Non funziona sui PC senza WebView2 né su Steam Deck (Proton). Per Steam usa la cartella STEAM.",

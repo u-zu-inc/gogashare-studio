@@ -87,6 +87,7 @@
  "uiDropSub": "Priečinok / .html / .zip alebo kliknite a vyberte",
  "uiEntryChip": "Štart: %s",
  "uiErrorTitle": "Niečo sa pokazilo",
+ "uiFixTranslation": "Vylepšiť preklad",
  "uiIconFile": "Použiť vlastný obrázok",
  "uiIconTitle": "Ikona",
  "uiLiteWarn": "Lite vyžaduje WebView2. Nefunguje na PC bez WebView2 ani na Steam Decku (Proton). Pre Steam použite priečinok STEAM.",

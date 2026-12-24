@@ -411,6 +411,10 @@
   "en": "Something went wrong",
   "ja": "うまくいきませんでした"
  },
+ "uiFixTranslation": {
+  "en": "Improve this translation",
+  "ja": "翻訳を直す"
+ },
  "uiIconFile": {
   "en": "Use my own image",
   "ja": "自分の画像を使う"

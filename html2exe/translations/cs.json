@@ -87,6 +87,7 @@
  "uiDropSub": "Složka / .html / .zip, nebo klikněte a vyberte",
  "uiEntryChip": "Start: %s",
  "uiErrorTitle": "Něco se pokazilo",
+ "uiFixTranslation": "Vylepšit překlad",
  "uiIconFile": "Použít vlastní obrázek",
  "uiIconTitle": "Ikona",
  "uiLiteWarn": "Lite vyžaduje běhové prostředí WebView2. Nefunguje na PC bez WebView2 ani na Steam Decku (Proton). Pro Steam použijte složku STEAM.",

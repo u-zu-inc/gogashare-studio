@@ -87,6 +87,7 @@
  "uiDropSub": "Mapa / .html / .zip ili kliknite za odabir",
  "uiEntryChip": "Početak: %s",
  "uiErrorTitle": "Nešto je pošlo po zlu",
+ "uiFixTranslation": "Poboljšaj prijevod",
  "uiIconFile": "Moja slika",
  "uiIconTitle": "Ikona",
  "uiLiteWarn": "Lite treba WebView2. Ne radi na računalima bez WebView2 ni na Steam Decku (Proton). Za Steam koristite mapu STEAM.",

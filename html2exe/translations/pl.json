@@ -87,6 +87,7 @@
  "uiDropSub": "Folder / .html / .zip albo kliknij, aby wybrać",
  "uiEntryChip": "Start: %s",
  "uiErrorTitle": "Coś poszło nie tak",
+ "uiFixTranslation": "Popraw tłumaczenie",
  "uiIconFile": "Użyj mojego obrazu",
  "uiIconTitle": "Ikona",
  "uiLiteWarn": "Lite wymaga środowiska WebView2. Nie działa na komputerach bez WebView2 ani na Steam Deck (Proton). Na Steam użyj folderu STEAM.",

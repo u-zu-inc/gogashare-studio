@@ -102,6 +102,7 @@
  "uiDropSub": "文件夹 / .html / .zip — 也可以点击选择",
  "uiEntryChip": "入口页: %s",
  "uiErrorTitle": "出了点问题",
+ "uiFixTranslation": "改进翻译",
  "uiIconFile": "使用自己的图片",
  "uiIconTitle": "图标",
  "uiLiteWarn": "Lite 需要 WebView2 运行时。没有 WebView2 的电脑和 Steam Deck（Proton）上无法运行。要上 Steam，请使用 STEAM 文件夹输出。",

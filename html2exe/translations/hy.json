@@ -87,6 +87,7 @@
  "uiDropSub": "Պանակ / .html / .zip, կամ սեղմեք՝ ընտրելու համար",
  "uiEntryChip": "Մեկնարկ՝ %s",
  "uiErrorTitle": "Ինչ-որ բան սխալ գնաց",
+ "uiFixTranslation": "Բարելավել թարգմանությունը",
  "uiIconFile": "Օգտագործել իմ նկարը",
  "uiIconTitle": "Պատկերակ",
  "uiLiteWarn": "Lite-ին անհրաժեշտ է WebView2։ Այն չի աշխատում առանց WebView2-ի համակարգիչներում և Steam Deck-ում (Proton)։ Steam-ի համար օգտագործեք STEAM պանակը։",

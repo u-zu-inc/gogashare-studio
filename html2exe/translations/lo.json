@@ -87,6 +87,7 @@
  "uiDropSub": "ໂຟນເດີ / .html / .zip ຫຼືຄລິກເພື່ອເລືອກ",
  "uiEntryChip": "ເລີ່ມ: %s",
  "uiErrorTitle": "ມີບາງຢ່າງຜິດພາດ",
+ "uiFixTranslation": "ປັບປຸງຄຳແປ",
  "uiIconFile": "ໃຊ້ຮູບຂອງຂ້ອຍ",
  "uiIconTitle": "ໄອຄອນ",
  "uiLiteWarn": "Lite ຕ້ອງມີ WebView2. ຈະບໍ່ເຮັດວຽກໃນຄອມພິວເຕີທີ່ບໍ່ມີ WebView2 ຫຼືໃນ Steam Deck (Proton). ສຳລັບ Steam ໃຫ້ໃຊ້ໂຟນເດີ STEAM.",

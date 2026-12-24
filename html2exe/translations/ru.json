@@ -102,6 +102,7 @@
  "uiDropSub": "Папка / .html / .zip — или нажмите, чтобы выбрать",
  "uiEntryChip": "Стартовая страница: %s",
  "uiErrorTitle": "Что-то пошло не так",
+ "uiFixTranslation": "Улучшить перевод",
  "uiIconFile": "Использовать своё изображение",
  "uiIconTitle": "Значок",
  "uiLiteWarn": "Lite требует среду выполнения WebView2. Он не запустится на ПК без WebView2 и на Steam Deck (Proton). Для Steam используйте вывод папки STEAM.",

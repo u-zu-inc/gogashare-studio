@@ -87,6 +87,7 @@
  "uiDropSub": "Φάκελος / .html / .zip ή κλικ για επιλογή",
  "uiEntryChip": "Αρχή: %s",
  "uiErrorTitle": "Κάτι πήγε στραβά",
+ "uiFixTranslation": "Βελτίωση μετάφρασης",
  "uiIconFile": "Δική μου εικόνα",
  "uiIconTitle": "Εικονίδιο",
  "uiLiteWarn": "Το Lite χρειάζεται το WebView2. Δεν τρέχει σε υπολογιστές χωρίς WebView2 ούτε στο Steam Deck (Proton). Για το Steam χρησιμοποιήστε τον φάκελο STEAM.",

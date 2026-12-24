@@ -87,6 +87,7 @@
  "uiDropSub": "Kansio / .html / .zip tai valitse napsauttamalla",
  "uiEntryChip": "Aloitus: %s",
  "uiErrorTitle": "Jokin meni vikaan",
+ "uiFixTranslation": "Paranna käännöstä",
  "uiIconFile": "Käytä omaa kuvaa",
  "uiIconTitle": "Kuvake",
  "uiLiteWarn": "Lite vaatii WebView2-ajonaikaisen ympäristön. Se ei toimi tietokoneissa ilman WebView2:ta eikä Steam Deckissä (Proton). Käytä Steamiin STEAM-kansiota.",

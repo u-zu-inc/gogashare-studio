@@ -87,6 +87,7 @@
  "uiDropSub": "Mappe / .html / .zip, eller klikk for å velge",
  "uiEntryChip": "Start: %s",
  "uiErrorTitle": "Noe gikk galt",
+ "uiFixTranslation": "Forbedre oversettelsen",
  "uiIconFile": "Bruk mitt eget bilde",
  "uiIconTitle": "Ikon",
  "uiLiteWarn": "Lite krever WebView2. Det kjører ikke på PC-er uten WebView2 eller på Steam Deck (Proton). Bruk STEAM-mappen for Steam.",

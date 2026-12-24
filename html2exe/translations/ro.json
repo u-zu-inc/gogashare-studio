@@ -87,6 +87,7 @@
  "uiDropSub": "Folder / .html / .zip sau clic pentru a alege",
  "uiEntryChip": "Start: %s",
  "uiErrorTitle": "Ceva nu a mers bine",
+ "uiFixTranslation": "Îmbunătățește traducerea",
  "uiIconFile": "Folosește imaginea mea",
  "uiIconTitle": "Pictogramă",
  "uiLiteWarn": "Lite are nevoie de WebView2. Nu rulează pe PC-uri fără WebView2 și nici pe Steam Deck (Proton). Pentru Steam, folosește folderul STEAM.",

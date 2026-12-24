@@ -22,6 +22,9 @@ Html2Exe runs entirely on your PC.
   Those services see the usual connection metadata (such as your IP
   address) under their own privacy policies. Nothing about you or
   your game is sent.
+- **"Improve this translation".** Only when you click it, your browser
+  opens a page on gogashare.com. The address carries the language you
+  chose and nothing else.
 - **Local data only.** Settings are kept locally
   (`%LOCALAPPDATA%\Html2Exe\language.txt` for the UI language).
   Generated games keep their save data (localStorage) locally under

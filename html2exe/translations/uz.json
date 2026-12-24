@@ -87,6 +87,7 @@
  "uiDropSub": "Jild / .html / .zip yoki tanlash uchun bosing",
  "uiEntryChip": "Boshlanish: %s",
  "uiErrorTitle": "Nimadir xato ketdi",
+ "uiFixTranslation": "Tarjimani yaxshilash",
  "uiIconFile": "O'z rasmimdan foydalanish",
  "uiIconTitle": "Belgi",
  "uiLiteWarn": "Lite uchun WebView2 kerak. WebView2 yo'q kompyuterlarda va Steam Deck'da (Proton) ishlamaydi. Steam uchun STEAM jildidan foydalaning.",

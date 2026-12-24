@@ -8,7 +8,7 @@ two are kept apart.
 | Home, Notices | gogashare.com and the games inside it | none |
 | Rail | page inside the program | `switch`, `back` |
 | Settings, sign-in help, offline notice | page inside the program | `switch`, `retry`, `setLang`, `setStart`, `openOutput`, `signin`, `signinBrowser`, `signinCode`, `openSite` |
-| Html2Exe | page supplied by the bundled `html2exe-cli.exe` | `h2eReady`, `h2eAnalyze`, `h2ePickFolder`, `h2ePickFile`, `h2ePickIcon`, `h2eSetLanguage`, `h2eBuild`, `h2eOpenFolder`, `h2eRun`, and the path of a file you drop |
+| Html2Exe | page supplied by the bundled `html2exe-cli.exe` | `h2eReady`, `h2eAnalyze`, `h2ePickFolder`, `h2ePickFile`, `h2ePickIcon`, `h2eSetLanguage`, `h2eFixTranslation`, `h2eBuild`, `h2eOpenFolder`, `h2eRun`, and the path of a file you drop |
 
 - The list is `allowed` in `bridge_windows.go`. A name that is not in the
   list of that view is refused, even if the page sends it by hand.

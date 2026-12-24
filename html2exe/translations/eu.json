@@ -87,6 +87,7 @@
  "uiDropSub": "Karpeta / .html / .zip, edo egin klik aukeratzeko",
  "uiEntryChip": "Hasiera: %s",
  "uiErrorTitle": "Zerbait gaizki joan da",
+ "uiFixTranslation": "Hobetu itzulpena",
  "uiIconFile": "Erabili nire irudia",
  "uiIconTitle": "Ikonoa",
  "uiLiteWarn": "Lite-k WebView2 behar du. Ez dabil WebView2 gabeko PCetan, ezta Steam Deck-en ere (Proton). Steam-erako, erabili STEAM karpeta.",

@@ -87,6 +87,7 @@
  "uiDropSub": "Folder / .html / .zip, atau klik untuk memilih",
  "uiEntryChip": "Mula: %s",
  "uiErrorTitle": "Ada sesuatu yang tidak kena",
+ "uiFixTranslation": "Perbaiki terjemahan",
  "uiIconFile": "Guna imej saya",
  "uiIconTitle": "Ikon",
  "uiLiteWarn": "Lite memerlukan WebView2. Ia tidak berjalan pada PC tanpa WebView2 atau pada Steam Deck (Proton). Untuk Steam, gunakan folder STEAM.",

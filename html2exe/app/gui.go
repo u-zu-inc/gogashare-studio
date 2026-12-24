@@ -133,6 +133,7 @@ func (a *guiApp) bind(hwnd uintptr) {
 		w.SetTitle(i18n.T("windowTitle"))
 		return st
 	})
+	_ = w.Bind("h2eFixTranslation", func() { openURL(fixTranslationURL()) })
 	_ = w.Bind("h2eBuild", func(raw string) {
 		var opts buildOptions
 		if err := json.Unmarshal([]byte(raw), &opts); err != nil {

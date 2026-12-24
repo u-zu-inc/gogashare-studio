@@ -87,6 +87,7 @@
  "uiDropSub": "አቃፊ / .html / .zip፣ ወይም ለመምረጥ ጠቅ ያድርጉ",
  "uiEntryChip": "መነሻ፦ %s",
  "uiErrorTitle": "የሆነ ችግር ተፈጥሯል",
+ "uiFixTranslation": "ትርጉሙን አሻሽል",
  "uiIconFile": "የራሴን ምስል ተጠቀም",
  "uiIconTitle": "አዶ",
  "uiLiteWarn": "Lite WebView2 ያስፈልገዋል። WebView2 በሌላቸው ኮምፒውተሮች ወይም በSteam Deck (Proton) ላይ አይሠራም። ለSteam የSTEAM አቃፊን ይጠቀሙ።",

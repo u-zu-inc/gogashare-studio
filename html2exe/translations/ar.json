@@ -102,6 +102,7 @@
  "uiDropSub": "مجلد / .html / .zip — أو انقر للاختيار",
  "uiEntryChip": "صفحة البداية: %s",
  "uiErrorTitle": "حدث خطأ ما",
+ "uiFixTranslation": "تحسين الترجمة",
  "uiIconFile": "استخدام صورتي الخاصة",
  "uiIconTitle": "الأيقونة",
  "uiLiteWarn": "يحتاج Lite إلى بيئة تشغيل WebView2. لن يعمل على أجهزة الكمبيوتر بدون WebView2، أو على Steam Deck (Proton). بالنسبة إلى Steam، استخدم إخراج مجلد STEAM.",

@@ -87,6 +87,7 @@
  "uiDropSub": "Kaust / .html / .zip või klõpsa valimiseks",
  "uiEntryChip": "Algus: %s",
  "uiErrorTitle": "Midagi läks valesti",
+ "uiFixTranslation": "Paranda tõlget",
  "uiIconFile": "Kasuta oma pilti",
  "uiIconTitle": "Ikoon",
  "uiLiteWarn": "Lite vajab WebView2. See ei tööta WebView2-ta arvutites ega Steam Deckis (Proton). Steami jaoks kasuta STEAM-kausta.",

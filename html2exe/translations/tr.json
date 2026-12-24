@@ -102,6 +102,7 @@
  "uiDropSub": "Klasör / .html / .zip — veya seçmek için tıklayın",
  "uiEntryChip": "Giriş sayfası: %s",
  "uiErrorTitle": "Bir şeyler ters gitti",
+ "uiFixTranslation": "Çeviriyi iyileştir",
  "uiIconFile": "Kendi görselimi kullan",
  "uiIconTitle": "Simge",
  "uiLiteWarn": "Lite, WebView2 çalışma zamanına ihtiyaç duyar. WebView2 olmayan PC'lerde ve Steam Deck'te (Proton) çalışmaz. Steam için STEAM klasör çıktısını kullanın.",

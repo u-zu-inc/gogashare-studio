@@ -87,6 +87,7 @@
  "uiDropSub": "საქაღალდე / .html / .zip, ან დააწკაპუნეთ ასარჩევად",
  "uiEntryChip": "საწყისი: %s",
  "uiErrorTitle": "რაღაც შეცდომა მოხდა",
+ "uiFixTranslation": "თარგმანის გაუმჯობესება",
  "uiIconFile": "ჩემი სურათი",
  "uiIconTitle": "ხატულა",
  "uiLiteWarn": "Lite-ს სჭირდება WebView2. ის არ მუშაობს კომპიუტერებზე WebView2-ის გარეშე და Steam Deck-ზე (Proton). Steam-ისთვის გამოიყენეთ STEAM საქაღალდე.",

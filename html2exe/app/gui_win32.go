@@ -48,6 +48,12 @@ func messageBox(title, text string) {
 		uintptr(unsafe.Pointer(utf16(title))), 0x40|rtlFlags(text)) // MB_ICONINFORMATION
 }
 
+// openURL opens a web address in the default browser.
+func openURL(u string) {
+	syscall.NewLazyDLL("shell32.dll").NewProc("ShellExecuteW").Call(0,
+		uintptr(unsafe.Pointer(utf16("open"))), uintptr(unsafe.Pointer(utf16(u))), 0, 0, 1) // SW_SHOWNORMAL
+}
+
 // setFormIcon applies the embedded exe icon (resource ID 2; 1 is the manifest) to the
 // running window and taskbar button.
 func setFormIcon(hwnd uintptr) {

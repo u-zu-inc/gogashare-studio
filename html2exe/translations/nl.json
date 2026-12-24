@@ -87,6 +87,7 @@
  "uiDropSub": "Map / .html / .zip, of klik om te kiezen",
  "uiEntryChip": "Start: %s",
  "uiErrorTitle": "Er ging iets mis",
+ "uiFixTranslation": "Vertaling verbeteren",
  "uiIconFile": "Mijn eigen afbeelding",
  "uiIconTitle": "Pictogram",
  "uiLiteWarn": "Lite heeft de WebView2-runtime nodig. Het werkt niet op pc's zonder WebView2 of op Steam Deck (Proton). Gebruik voor Steam de STEAM-map.",

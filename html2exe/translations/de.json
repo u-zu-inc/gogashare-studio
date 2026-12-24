@@ -102,6 +102,7 @@
  "uiDropSub": "Ordner / .html / .zip — oder klicken zum Auswählen",
  "uiEntryChip": "Startseite: %s",
  "uiErrorTitle": "Etwas ist schiefgelaufen",
+ "uiFixTranslation": "Übersetzung verbessern",
  "uiIconFile": "Eigenes Bild verwenden",
  "uiIconTitle": "Symbol",
  "uiLiteWarn": "Lite braucht die WebView2-Runtime. Es läuft nicht auf PCs ohne WebView2 und nicht auf dem Steam Deck (Proton). Für Steam die STEAM-Ordnerausgabe verwenden.",

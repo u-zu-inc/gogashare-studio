@@ -87,6 +87,7 @@
  "uiDropSub": "ഫോൾഡർ / .html / .zip, അല്ലെങ്കിൽ തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യൂ",
  "uiEntryChip": "തുടക്കം: %s",
  "uiErrorTitle": "എന്തോ കുഴപ്പം സംഭവിച്ചു",
+ "uiFixTranslation": "വിവർത്തനം മെച്ചപ്പെടുത്തൂ",
  "uiIconFile": "എന്റെ ചിത്രം ഉപയോഗിക്കൂ",
  "uiIconTitle": "ഐക്കൺ",
  "uiLiteWarn": "Lite-ന് WebView2 വേണം. WebView2 ഇല്ലാത്ത കമ്പ്യൂട്ടറുകളിലോ Steam Deck-ലോ (Proton) ഇത് പ്രവർത്തിക്കില്ല. Steam-നായി STEAM ഫോൾഡർ ഉപയോഗിക്കൂ.",

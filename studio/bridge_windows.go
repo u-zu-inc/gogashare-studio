@@ -27,7 +27,7 @@ var logoPNG []byte
 var allowed = map[string][]string{
 	"rail":  {"switch", "back"},
 	"local": {"switch", "retry", "setLang", "setStart", "openOutput", "signinBrowser", "signinCode", "signin", "openSite"},
-	"h2e":   {"h2eReady", "h2eAnalyze", "h2ePickFolder", "h2ePickFile", "h2ePickIcon", "h2eSetLanguage", "h2eBuild", "h2eOpenFolder", "h2eRun"},
+	"h2e":   {"h2eReady", "h2eAnalyze", "h2ePickFolder", "h2ePickFile", "h2ePickIcon", "h2eSetLanguage", "h2eFixTranslation", "h2eBuild", "h2eOpenFolder", "h2eRun"},
 }
 
 const bridgeJS = `(()=>{if(window!==top)return;let n=0;const w={};
@@ -158,6 +158,8 @@ func (a *app) handle(name, arg string, reply func(any)) {
 			a.later(func() { a.setLang(arg, false) })
 		}()
 		return
+	case "h2eFixTranslation":
+		openExternal(translateURL + a.set.Lang)
 	case "h2eBuild":
 		a.build(arg)
 	case "h2eOpenFolder":

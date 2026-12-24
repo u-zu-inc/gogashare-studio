@@ -22,6 +22,9 @@ const inboxURL = "https://gogashare.com/dashboard.html"
 const settingsURL = "https://gogashare.com/dashboard.html#settings"
 const linkURL = "https://gogashare.com/link.html"
 
+// translateURL + a language code: where people check the texts of the apps. It opens in the browser.
+const translateURL = "https://gogashare.com/translate.html?lang="
+
 func classifyURL(raw string) navAction {
 	u, err := url.Parse(raw)
 	if err != nil {

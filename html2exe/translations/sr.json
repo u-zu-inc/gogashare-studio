@@ -87,6 +87,7 @@
  "uiDropSub": "Фасцикла / .html / .zip или кликните да изаберете",
  "uiEntryChip": "Почетак: %s",
  "uiErrorTitle": "Нешто није у реду",
+ "uiFixTranslation": "Побољшај превод",
  "uiIconFile": "Моја слика",
  "uiIconTitle": "Икона",
  "uiLiteWarn": "Lite захтева WebView2. Не ради на рачунарима без WebView2 ни на Steam Deck-у (Proton). За Steam користите фасциклу STEAM.",

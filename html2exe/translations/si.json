@@ -87,6 +87,7 @@
  "uiDropSub": "ෆෝල්ඩරය / .html / .zip, නැතහොත් තේරීමට ක්ලික් කරන්න",
  "uiEntryChip": "ආරම්භය: %s",
  "uiErrorTitle": "යමක් වැරදී ඇත",
+ "uiFixTranslation": "පරිවර්තනය වැඩිදියුණු කරන්න",
  "uiIconFile": "මගේ රූපය භාවිත කරන්න",
  "uiIconTitle": "අයිකනය",
  "uiLiteWarn": "Lite සඳහා WebView2 අවශ්‍යයි. WebView2 නැති පරිගණකවල හෝ Steam Deck (Proton) හි එය ක්‍රියා නොකරයි. Steam සඳහා STEAM ෆෝල්ඩරය භාවිත කරන්න.",

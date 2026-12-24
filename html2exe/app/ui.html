@@ -38,6 +38,8 @@
     padding:9px 11px;font-size:14px;font-family:inherit;
   }
   select:focus,input:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  .lang{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .lang button{padding:4px 8px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
   .lang select{font-size:13px;padding:7px 9px;border-radius:999px}
 
   /* ---- stage ---- */
@@ -157,6 +159,7 @@
     </div>
     <div class="lang">
       <select id="langSel" aria-label="Language"></select>
+      <button type="button" id="fixTr" title="gogashare.com"></button>
     </div>
   </header>
 
@@ -261,7 +264,7 @@ function applyStrings(){
   root.dir = /^(ar|fa|he|ur)$/.test(S.lang) ? "rtl" : "ltr";
   // Scripts whose letters join or stack must not be spaced apart.
   root.classList.toggle("joined", /^(ar|fa|ur|hi|mr|ne|bn|pa|gu|ta|te|kn|ml|si|my|km|lo|th)$/.test(S.lang));
-  setText("tagline","tagline");
+  setText("tagline","tagline"); setText("fixTr","uiFixTranslation");
   setText("fullTitle","uiModeFullCard"); setText("fullNote","uiModeFullNote");
   setText("liteTitle","uiModeLiteCard"); setText("liteNote","uiModeLiteNote");
   setText("liteWarn","uiLiteWarn");
@@ -509,6 +512,7 @@ addEventListener("keydown", e => {
     const st = await call("h2eSetLanguage", sel.value);
     if (st && st.strings) applyLanguage(st);
   };
+  $("fixTr").onclick = () => call("h2eFixTranslation");
   $("inWidth").value = S.defWidth || 1280;
   $("inHeight").value = S.defHeight || 720;
   applyStrings();
