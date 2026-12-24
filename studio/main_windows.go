@@ -289,8 +289,18 @@ func openFolder(dir string) {
 	}
 }
 
+// rtlFlags makes a message box read right to left for Arabic, Hebrew, Persian and Urdu.
+func rtlFlags(text string) uintptr {
+	for _, r := range text {
+		if r >= 0x0590 && r <= 0x08FF {
+			return 0x180000 // MB_RIGHT | MB_RTLREADING
+		}
+	}
+	return 0
+}
+
 func messageBox(owner uintptr, text string, flags uintptr) uintptr {
-	r, _, _ := procMessageBoxW.Call(owner, ptr(utf16(text)), ptr(utf16("Gogashare Studio")), flags)
+	r, _, _ := procMessageBoxW.Call(owner, ptr(utf16(text)), ptr(utf16("Gogashare Studio")), flags|rtlFlags(text))
 	return r
 }
 

@@ -55,12 +55,22 @@ var mimeTypes = map[string]string{
 	".txt": "text/plain; charset=utf-8", ".xml": "text/xml", ".csv": "text/csv",
 }
 
+// rtlFlags makes a message box read right to left for Arabic, Hebrew, Persian and Urdu.
+func rtlFlags(text string) uintptr {
+	for _, r := range text {
+		if r >= 0x0590 && r <= 0x08FF {
+			return 0x180000 // MB_RIGHT | MB_RTLREADING
+		}
+	}
+	return 0
+}
+
 func messageBox(title, text string) {
 	user32 := syscall.NewLazyDLL("user32.dll")
 	proc := user32.NewProc("MessageBoxW")
 	t, _ := syscall.UTF16PtrFromString(text)
 	c, _ := syscall.UTF16PtrFromString(title)
-	proc.Call(0, uintptr(unsafe.Pointer(t)), uintptr(unsafe.Pointer(c)), 0x40)
+	proc.Call(0, uintptr(unsafe.Pointer(t)), uintptr(unsafe.Pointer(c)), 0x40|rtlFlags(text))
 }
 
 func wrapperHTML(cfg config) string {
