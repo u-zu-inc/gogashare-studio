@@ -30,6 +30,8 @@ yours: sell them freely, no royalty, no credit needed.
 - **Notices**: My page on Gogashare, with the feedback you received.
   There are no Windows desktop notifications yet.
 - **Settings**: language, start screen, how to sign in, versions.
+  70 languages. The translations are machine-made and not yet checked by
+  native speakers.
 
 Google and GitHub sign-in pages do not open inside the app. Sign in with
 your browser, get a 6-digit code on My page and enter it in the app (see
