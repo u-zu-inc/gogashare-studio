@@ -23,10 +23,11 @@ button.active{background:#1b2a52;border-color:#f59e0b;color:#fff;box-shadow:0 0 
 <button id="back"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span></span></button>
 </nav><script>
 const S=/*STATE*/null;
-document.documentElement.lang=S.lang;if(/^(ar|fa|he|ur)$/.test(S.lang))document.documentElement.dir="rtl";
 const B=[...document.querySelectorAll("[data-t]")],back=document.getElementById("back");
-for(const b of B){if(b.dataset.t!=="html2exe")b.querySelector("span").textContent=S.t[b.dataset.t];b.onclick=()=>window.switch(b.dataset.t)}
-back.querySelector("span").textContent=S.t.back;back.onclick=()=>window.back();
+for(const b of B)b.onclick=()=>window.switch(b.dataset.t);
+back.onclick=()=>window.back();
 window.setActive=t=>{for(const b of B){const on=b.dataset.t===t;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false")}back.hidden=t!=="home"&&t!=="inbox"};
-setActive(S.tab);
+window.setText=n=>{const d=document.documentElement;d.lang=n.lang;d.dir=/^(ar|fa|he|ur)$/.test(n.lang)?"rtl":"ltr";
+ for(const b of B)if(b.dataset.t!=="html2exe")b.querySelector("span").textContent=n.t[b.dataset.t];back.querySelector("span").textContent=n.t.back};
+setText(S);setActive(S.tab);
 </script></body></html>

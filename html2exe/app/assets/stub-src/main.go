@@ -97,14 +97,15 @@ func lock(name string) func() {
 func withProgress(title string, work func(step func(done, total int64)) error) error {
 	user32 := syscall.NewLazyDLL("user32.dll")
 	syscall.NewLazyDLL("comctl32.dll").NewProc("InitCommonControls").Call()
-	u16 := func(s string) uintptr { p, _ := syscall.UTF16PtrFromString(s); return uintptr(unsafe.Pointer(p)) }
 	user32.NewProc("SetProcessDPIAware").Call()
 	sw, _, _ := user32.NewProc("GetSystemMetrics").Call(0)
 	sh, _, _ := user32.NewProc("GetSystemMetrics").Call(1)
 	w, h := sw/4, sw/40
 	// the bar itself is the window: caption, no close button, no taskbar tricks
 	const style = 0x10C00000 // WS_VISIBLE | WS_CAPTION
-	bar, _, _ := user32.NewProc("CreateWindowExW").Call(0, u16("msctls_progress32"), u16(title), style,
+	class, _ := syscall.UTF16PtrFromString("msctls_progress32")
+	name, _ := syscall.UTF16PtrFromString(title)
+	bar, _, _ := user32.NewProc("CreateWindowExW").Call(0, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(name)), style,
 		(sw-w)/2, (sh-h)/2, w, h+sh/36, 0, 0, 0, 0)
 	post := user32.NewProc("PostMessageW")
 	result := make(chan error, 1)

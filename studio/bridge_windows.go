@@ -184,20 +184,33 @@ func (a *app) handle(name, arg string, reply func(any)) {
 
 // setLang changes the language of the whole window. Html2Exe speaks more
 // languages than Studio's own few words; those then stay English.
-func (a *app) setLang(l string, reloadH2E bool) {
+// The pages change their texts in place: loading them again would lose what was
+// typed and leaves another browser process behind each time.
+func (a *app) setLang(l string, tellH2E bool) {
 	if l = cleanLang(l); l == "" || l == a.set.Lang {
 		return
 	}
 	a.set.Lang = l
 	a.saveSettings()
-	a.rail.setHTML(railPage(l))
-	a.local.setHTML(panelPage(a))
-	if reloadH2E && a.h2e != nil && !a.building {
-		a.loadHtml2Exe()
-		if a.lastPath != "" {
-			a.emit(map[string]any{"type": "drop", "path": a.lastPath}) // keep the chosen game
-		}
+	text := js(texts(l, map[string]any{"chosen": l}))
+	a.rail.c.Eval("window.setText&&setText(" + text + ")")
+	a.local.c.Eval("window.setText&&setText(" + text + ")")
+	if !tellH2E || componentPath() == "" {
+		return
 	}
+	go func() { // the component saves the choice and returns the page's new texts
+		out, _, err := runComponent(nil, "ui-language", l)
+		a.later(func() {
+			if a.h2e == nil || a.set.Lang != l { // not open, or changed again meanwhile
+				return
+			}
+			if err != nil {
+				a.emit(map[string]any{"type": "notice", "message": err.Error()})
+				return
+			}
+			a.emit(map[string]any{"type": "language", "state": json.RawMessage(out)})
+		})
+	}()
 }
 
 // openHtml2Exe creates the Html2Exe page the first time it is needed.
@@ -291,13 +304,18 @@ func panelPage(a *app) string {
 
 // page fills the two placeholders of a bundled page.
 func page(html, lang string, state map[string]any) string {
+	html = strings.Replace(html, "/*STATE*/null", js(texts(lang, state)), 1)
+	return strings.ReplaceAll(html, "%LOGO%", dataURI("image/png", logoPNG))
+}
+
+// texts is what a bundled page needs to speak lang, plus extra values.
+func texts(lang string, extra map[string]any) map[string]any {
 	if tables[lang] == nil {
 		lang = "en"
 	}
 	m := map[string]any{"t": tables[lang], "lang": lang}
-	for k, v := range state {
+	for k, v := range extra {
 		m[k] = v
 	}
-	html = strings.Replace(html, "/*STATE*/null", js(m), 1)
-	return strings.ReplaceAll(html, "%LOGO%", dataURI("image/png", logoPNG))
+	return m
 }

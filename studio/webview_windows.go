@@ -249,5 +249,8 @@ func (a *app) reload(v *view) {
 		v.setHTML(panelPage(a))
 	case a.h2e:
 		a.loadHtml2Exe()
+		if a.lastPath != "" && !a.building {
+			a.emit(map[string]any{"type": "drop", "path": a.lastPath}) // keep the chosen game
+		}
 	}
 }

@@ -285,7 +285,7 @@ function updateBuildBtn(){
 
 /* The language changes in place: the chosen game, settings, a running build
    and a finished result all stay as they are. */
-async function applyLanguage(st){
+async function applyLanguage(st, fromOutside){
   S.lang = st.lang; T = st.strings;
   (st.presetNames || []).forEach((n, i) => { if (S.presets && S.presets[i]) S.presets[i].name = n; });
   $("langSel").value = st.lang;
@@ -294,7 +294,7 @@ async function applyLanguage(st){
   row.scrollLeft = x;
   $("status").textContent = st.notice || (building ? (T.uiBuilding || "") : "");
   if (failedPath && $("errorBox").classList.contains("show")) await analyze(failedPath);
-  $("langSel").focus();
+  if (!fromOutside) $("langSel").focus();
 }
 
 /* ---------- stage ---------- */
@@ -472,6 +472,8 @@ window.h2eEvent = ev => {
     onBuildEnd(true, ev.dest);
   } else if (ev.type === "error"){
     onBuildEnd(false, ev.message);
+  } else if (ev.type === "language"){
+    applyLanguage(ev.state, true);
   } else if (ev.type === "notice"){
     $("status").textContent = ev.message;
   }

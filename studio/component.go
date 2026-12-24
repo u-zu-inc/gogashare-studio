@@ -16,6 +16,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"unsafe"
 )
@@ -24,7 +25,20 @@ var version = "dev" // -ldflags "-X main.version=1.2.3"
 
 var errNoComponent = errors.New("html2exe-cli.exe not found next to this program; keep all files of the zip in one folder")
 
-func ptr[T any](p *T) uintptr { return uintptr(unsafe.Pointer(p)) }
+// ptr gives Windows the address of a Go value. The value must neither move nor be
+// freed during the call. Storing the pointer puts the value on the heap, where
+// Go never moves it, and keeps it alive while the next 255 are handed out.
+func ptr[T any](p *T) uintptr {
+	handedOut[handedNext.Add(1)%256].Store(&heldPointer{unsafe.Pointer(p)})
+	return uintptr(unsafe.Pointer(p))
+}
+
+type heldPointer struct{ p unsafe.Pointer }
+
+var (
+	handedOut  [256]atomic.Pointer[heldPointer]
+	handedNext atomic.Uint32
+)
 
 // componentPath looks only beside this program. PATH is not searched: an
 // unrelated file with the same name must never be started.

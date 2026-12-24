@@ -29,14 +29,14 @@ p{color:#c3d0ee}.note{margin-top:18px;font-size:13px;color:#a9b8da}
 <section id="nopart"><img class="big" src="%LOGO%" alt=""><h1>Html2Exe</h1><p data-k="noPart"></p></section>
 <script>
 const S=/*STATE*/null,$=i=>document.getElementById(i);
-document.documentElement.lang=S.lang;if(/^(ar|fa|he|ur)$/.test(S.lang))document.documentElement.dir="rtl";
-for(const e of document.querySelectorAll("[data-k]"))e.textContent=S.t[e.dataset.k];
 for(const e of document.querySelectorAll("[data-f]"))e.onclick=()=>window[e.dataset.f](e.dataset.a||"");
 if(!S.langs.some(l=>l.code===S.chosen))$("lang").add(new Option(S.chosen,S.chosen));
 for(const l of S.langs)$("lang").add(new Option(l.name,l.code));
-$("lang").value=S.chosen;
+window.setText=n=>{const d=document.documentElement;d.lang=n.lang;d.dir=/^(ar|fa|he|ur)$/.test(n.lang)?"rtl":"ltr";
+ for(const e of document.querySelectorAll("[data-k]"))e.textContent=n.t[e.dataset.k];$("start").options[0].textContent=n.t.home;$("lang").value=n.chosen};
+setText(S);
 $("lang").onchange=e=>window.setLang(e.target.value);
-$("start").options[0].textContent=S.t.home;$("start").value=S.start;$("start").onchange=e=>window.setStart(e.target.value);
+$("start").value=S.start;$("start").onchange=e=>window.setStart(e.target.value);
 window.setPart=v=>$("ver").textContent="Studio "+S.studio+" · Html2Exe "+(v||"-")+" · WebView2 "+S.webview;setPart(S.html2exe);
 window.showPanel=p=>{for(const s of document.querySelectorAll("section"))s.classList.toggle("on",s.id===p);scrollTo(0,0)};showPanel(S.panel);
 </script></body></html>

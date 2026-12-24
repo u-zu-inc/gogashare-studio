@@ -10,6 +10,7 @@ package main
 import (
 	"reflect"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"unsafe"
 
@@ -162,7 +163,20 @@ var (
 	iidWebViewFile  = guid{0xf2c19559, 0x6bc1, 0x4583, [8]byte{0xa7, 0x57, 0x90, 0x02, 0x1b, 0xe9, 0xaf, 0xec}}
 )
 
-func addr[T any](p *T) uintptr { return uintptr(unsafe.Pointer(p)) }
+// addr gives Windows the address of a Go value. The value must neither move nor be
+// freed during the call. Storing the pointer puts the value on the heap, where
+// Go never moves it, and keeps it alive while the next 255 are handed out.
+func addr[T any](p *T) uintptr {
+	handedOut[handedNext.Add(1)%256].Store(&heldPointer{unsafe.Pointer(p)})
+	return uintptr(unsafe.Pointer(p))
+}
+
+type heldPointer struct{ p unsafe.Pointer }
+
+var (
+	handedOut  [256]atomic.Pointer[heldPointer]
+	handedNext atomic.Uint32
+)
 
 // comCall calls method number i of a COM object.
 func comCall(obj uintptr, i int, a ...uintptr) uintptr {
