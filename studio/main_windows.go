@@ -125,7 +125,7 @@ func (a *app) runQueue() {
 }
 
 func settingsPath() string {
-	return filepath.Join(os.Getenv("APPDATA"), "GogashareStudio", "settings.json")
+	return filepath.Join(appData("Roaming"), "GogashareStudio", "settings.json")
 }
 
 func loadSettings() settings {

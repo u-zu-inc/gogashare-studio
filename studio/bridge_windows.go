@@ -65,9 +65,9 @@ func (a *app) bridge(v *view) {
 // outputDir is where finished games are: beside the program, or in the user's
 // data folder when the program's own folder cannot be written to.
 func outputDir() string {
-	if installed {
-		os.MkdirAll(installedGames(), 0o755)
-		return installedGames()
+	if d := gamesDir(); d != "" {
+		os.MkdirAll(d, 0o755)
+		return d
 	}
 	exe, _ := os.Executable()
 	here := filepath.Dir(exe)
@@ -177,6 +177,9 @@ func (a *app) handle(name, arg string, reply func(any)) {
 	case "h2eRun":
 		if a.lastRun != "" {
 			cmd := exec.Command(a.lastRun)
+			if storeFamily != "" { // started by Explorer, the game keeps its saves in the usual place
+				cmd = exec.Command("explorer.exe", a.lastRun)
+			}
 			cmd.Dir = filepath.Dir(a.lastRun)
 			if err := cmd.Start(); err != nil {
 				a.emit(map[string]any{"type": "notice", "message": err.Error()})

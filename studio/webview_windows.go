@@ -102,7 +102,7 @@ const (
 )
 
 func dataDir(kind string) string {
-	d := filepath.Join(os.Getenv("LOCALAPPDATA"), "GogashareStudio", "WebView2", kind)
+	d := filepath.Join(appData("Local"), "GogashareStudio", "WebView2", kind)
 	os.MkdirAll(d, 0o755)
 	return d
 }

@@ -22,18 +22,28 @@ var installed = func() bool {
 	return err == nil
 }()
 
-func installedGames() string { return filepath.Join(os.Getenv("USERPROFILE"), "Html2Exe") }
+// gamesDir is where finished games go in the installed and the Store version;
+// "" means beside the program, as in the zip.
+func gamesDir() string {
+	if installed || storeFamily != "" {
+		return filepath.Join(os.Getenv("USERPROFILE"), "Html2Exe")
+	}
+	return ""
+}
 
 // componentEnv is what html2exe-cli.exe is started with; nil means unchanged.
 // A variable the user has set wins.
 func componentEnv() []string {
-	if !installed {
+	if gamesDir() == "" {
 		return nil
 	}
 	env := os.Environ()
+	if storeFamily != "" { // the last value of a name counts
+		env = append(env, "LOCALAPPDATA="+appData("Local"), "APPDATA="+appData("Roaming"))
+	}
 	for _, v := range [][2]string{
-		{"HTML2EXE_OUT", installedGames()},
-		{"HTML2EXE_HOME", filepath.Join(os.Getenv("LOCALAPPDATA"), "GogashareStudio", "Tools")},
+		{"HTML2EXE_OUT", gamesDir()},
+		{"HTML2EXE_HOME", filepath.Join(appData("Local"), "GogashareStudio", "Tools")},
 	} {
 		if os.Getenv(v[0]) == "" {
 			env = append(env, v[0]+"="+v[1])
