@@ -7,7 +7,7 @@ release is signed until it is.
 
 What will be signed, all built from this repository by GitHub Actions:
 `GogashareStudio.exe`, `gogashare-studio-cli.exe`, `Html2Exe.exe`,
-`html2exe-cli.exe`. Games made by users are never signed by this project.
+`html2exe-cli.exe`, `uninstall.exe` and the installer `GogashareStudio-<version>-Setup.exe`. Games made by users are never signed by this project.
 
 Team roles:
 
@@ -24,7 +24,7 @@ Until then, compare a download with `SHA256SUMS.txt` on the release page.
 
 Releases after 0.1.0 come with a build attestation from GitHub: a signed public
 record that a file was built by GitHub Actions from this repository, and from
-which commit. It covers the zips and the four exes. It does not change the
+which commit. It covers the installer, the zips and the exes in them. It does not change the
 Windows warning, and it does not say that a file is free of bugs.
 
 The records are on the

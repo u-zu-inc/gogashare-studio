@@ -328,7 +328,7 @@ func appDir() string {
 
 // baseDir is where _runtime and dist-exe live: next to the exe (portable), or
 // %LOCALAPPDATA%\Html2Exe when that folder cannot be written (Program Files,
-// a read-only share). HTML2EXE_HOME overrides both.
+// a read-only share). HTML2EXE_HOME overrides both; HTML2EXE_OUT moves only dist-exe.
 var baseDirOnce sync.Once
 var baseDirPath string
 
@@ -669,7 +669,10 @@ func ensureNode() (string, error) {
 }
 
 func outDir() string {
-	d := filepath.Join(baseDir(), "dist-exe")
+	d := os.Getenv("HTML2EXE_OUT")
+	if d == "" {
+		d = filepath.Join(baseDir(), "dist-exe")
+	}
 	os.MkdirAll(d, 0o755)
 	return d
 }

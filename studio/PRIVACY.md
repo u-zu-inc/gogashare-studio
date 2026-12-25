@@ -13,4 +13,10 @@
   `%LOCALAPPDATA%\GogashareStudio\WebView2` holds the browser data,
   including your Gogashare sign-in.
 
-To remove everything, delete Studio's folder and the two folders above.
+- **With the installer** Studio is in `%LOCALAPPDATA%\Programs\GogashareStudio`,
+  the downloaded build tools in `%LOCALAPPDATA%\GogashareStudio\Tools`, and
+  finished games in `%USERPROFILE%\Html2Exe`. Uninstalling removes the first
+  two. Your games, settings and sign-in stay.
+
+To remove everything, uninstall Studio or delete its folder, then delete
+`%APPDATA%\GogashareStudio` and `%LOCALAPPDATA%\GogashareStudio`.

@@ -65,6 +65,10 @@ func (a *app) bridge(v *view) {
 // outputDir is where finished games are: beside the program, or in the user's
 // data folder when the program's own folder cannot be written to.
 func outputDir() string {
+	if installed {
+		os.MkdirAll(installedGames(), 0o755)
+		return installedGames()
+	}
 	exe, _ := os.Executable()
 	here := filepath.Dir(exe)
 	for _, d := range []string{filepath.Join(here, "dist-exe"), filepath.Join(os.Getenv("LOCALAPPDATA"), "Html2Exe", "dist-exe")} {

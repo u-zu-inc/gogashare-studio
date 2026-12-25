@@ -63,6 +63,7 @@ func runComponent(onLog func(string), args ...string) ([]byte, int, error) {
 		return nil, 3, errNoComponent
 	}
 	cmd := exec.Command(bin, args...)
+	cmd.Env = componentEnv()
 	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x08000000} // CREATE_NO_WINDOW
 	var out bytes.Buffer
 	cmd.Stdout = &out

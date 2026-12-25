@@ -8,8 +8,8 @@ python tools/build_release.py --version 1.2.3
 ```
 
 It builds Html2Exe with its own script (`html2exe/BUILDING.md`), runs the
-tests, builds Studio and its command line, and makes the four zips and
-`SHA256SUMS.txt`. The tests of the Windows programs run only on Windows; the
+tests, builds Studio and its command line, and makes the installer
+(`studio/setup`), the four zips and `SHA256SUMS.txt`. The tests of the Windows programs run only on Windows; the
 build itself also works on Linux and macOS.
 
 The same source, Go version and version number give the same files. GitHub

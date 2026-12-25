@@ -7,8 +7,11 @@ and get feedback, into one window. Free and open source (MIT).
 
 ## Start
 
-1. Unzip. Keep all files of the zip in one folder.
-2. Open `GogashareStudio.exe`.
+1. Installer: open `GogashareStudio-<version>-Setup.exe` and press OK.
+   Studio starts, and is in the Start menu from then on. No administrator
+   rights needed.
+2. Or without installing: unzip, keep all files of the zip in one folder and
+   open `GogashareStudio.exe`.
 3. Choose Html2Exe on the left and drop your game folder (or `.html`,
    `.zip`).
 4. Pick an output and press the build button. The first build downloads
@@ -20,8 +23,8 @@ and get feedback, into one window. Free and open source (MIT).
 | Full (default) | Handing over one file that runs on any Windows PC | about 170 MB |
 | Lite | Playtests. Needs WebView2, does not run on Steam Deck | about 7 MB |
 
-Finished games are in `dist-exe` in the same folder. The games are
-yours: sell them freely, no royalty, no credit to
+Finished games are in `dist-exe` in the same folder, or in the folder
+`Html2Exe` of your user folder if you used the installer. The games are yours: sell them freely, no royalty, no credit to
 us needed. In a Steam folder, leave the `LICENSE*` files in place: they
 belong to the parts inside.
 
