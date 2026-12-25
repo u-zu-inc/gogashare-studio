@@ -17,6 +17,10 @@
   the downloaded build tools in `%LOCALAPPDATA%\GogashareStudio\Tools`, and
   finished games in `%USERPROFILE%\Html2Exe`. Uninstalling removes the first
   two. Your games, settings and sign-in stay.
+- **As a Microsoft Store package** (not published yet) settings, sign-in and
+  build tools are in the package's own folder under `%LOCALAPPDATA%\Packages`,
+  and Windows removes them with the app. Finished games in
+  `%USERPROFILE%\Html2Exe` stay.
 
 To remove everything, uninstall Studio or delete its folder, then delete
 `%APPDATA%\GogashareStudio` and `%LOCALAPPDATA%\GogashareStudio`.

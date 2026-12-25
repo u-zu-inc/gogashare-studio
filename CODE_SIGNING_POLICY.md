@@ -1,11 +1,14 @@
 # Code signing policy
 
-**The files have no Windows signature.** Windows may warn at the first start after a
-download. We applied to SignPath Foundation, which signs open source projects
-free of charge, on 2026-12-25. The project has not been accepted yet, and no
-release is signed until it is.
+**The files have no Windows signature.** Windows may warn at the first start
+after a download. [Why, and what to do](README.md#the-windows-warning).
 
-What will be signed, all built from this repository by GitHub Actions:
+We applied to SignPath Foundation, which signs open source projects free of
+charge, on 2026-12-25. The application was not accepted: the project is new, and
+there is not yet enough public evidence that it is known and used. We plan to
+apply again when there is. Until then no release is signed.
+
+What we want to have signed, all built from this repository by GitHub Actions:
 `GogashareStudio.exe`, `gogashare-studio-cli.exe`, `Html2Exe.exe`,
 `html2exe-cli.exe`, `uninstall.exe` and the installer `GogashareStudio-<version>-Setup.exe`. Games made by users are never signed by this project.
 
@@ -13,8 +16,8 @@ Team roles:
 
 - Authors and reviewers: [members of the u-zu-inc organization](https://github.com/orgs/u-zu-inc/people).
   Each change proposed by a non-committer is reviewed by a team member.
-- Approvers: the organization owners. Each signing request is approved by
-  hand before a release is signed.
+- Approvers: the organization owners. Each signing request would be approved
+  by hand before a release is signed.
 
 Everyone with access uses multi-factor authentication.
 

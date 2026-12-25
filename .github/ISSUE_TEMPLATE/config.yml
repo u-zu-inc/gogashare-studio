@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Correct a translation / 翻訳を直す
+    url: https://gogashare.com/translate.html
+    about: No programming needed
+  - name: Security problem
+    url: https://github.com/u-zu-inc/gogashare-studio/blob/main/SECURITY.md
+    about: Please report it privately

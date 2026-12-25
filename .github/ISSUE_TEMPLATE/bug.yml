@@ -1,0 +1,39 @@
+name: Something does not work
+description: A game does not convert, does not start, or the program behaves wrongly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: English or Japanese. 日本語でも書けます。 For a security problem please write to gogashare@u-zu.co.jp instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 何が起きましたか
+      description: What did you do, what did you expect, what came instead? The text of an error message helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: program
+    attributes:
+      label: Program / 使ったもの
+      options: [Gogashare Studio, Html2Exe, Command line or MCP, A finished game]
+    validations:
+      required: true
+  - type: dropdown
+    id: output
+    attributes:
+      label: Output / 作り方
+      options: [Full, Steam, Lite, Not about a build]
+  - type: input
+    id: version
+    attributes:
+      label: Version / バージョン
+      description: In Studio under Settings
+      placeholder: "0.1.2, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: game
+    attributes:
+      label: A small game with which it happens / 同じことが起きる小さなゲーム
+      description: Only if it is yours to share. Remove names and folders you do not want to be public.

@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Filled in by tools/build_msix.py. The three identity values come from
-     Partner Center after the name is reserved there. -->
+<!-- Filled in by tools/build_msix.py. The three identity values are in
+     identity.json beside this file. -->
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:win32dependencies="http://schemas.microsoft.com/appx/manifest/externaldependencies"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap rescap">
+  IgnorableNamespaces="uap uap3 desktop desktop4 win32dependencies rescap">
   <Identity Name="%NAME%" Publisher="%PUBLISHER%" Version="%VERSION%" ProcessorArchitecture="x64"/>
   <Properties>
     <DisplayName>Gogashare Studio</DisplayName>
@@ -13,6 +17,8 @@
   </Properties>
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0"/>
+    <!-- part of Windows 11; on Windows 10 the Store may add it. Studio says where to get it when it is missing. -->
+    <win32dependencies:ExternalDependency Name="Microsoft.WebView2" Publisher="CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" MinVersion="1.1.1.1" Optional="true"/>
   </Dependencies>
   <Resources><Resource Language="en-us"/><Resource Language="ja-jp"/></Resources>
   <Applications>
@@ -21,6 +27,16 @@
         BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"/>
       </uap:VisualElements>
+    </Application>
+    <!-- typed as "gogashare-studio-cli" in a terminal, or named in the settings of an AI agent (MCP) -->
+    <Application Id="Cli" Executable="gogashare-studio-cli.exe" EntryPoint="Windows.FullTrustApplication" desktop4:Subsystem="console" desktop4:SupportsMultipleInstances="true">
+      <uap:VisualElements DisplayName="Gogashare Studio CLI" Description="Gogashare Studio for scripts and AI agents" AppListEntry="none"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png"/>
+      <Extensions>
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="gogashare-studio-cli.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias><desktop:ExecutionAlias Alias="gogashare-studio-cli.exe"/></uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
     </Application>
   </Applications>
   <Capabilities>
